@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ตารางสอน">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- ===== ส่วนหัวเว็บ (head): สีแถบเบราว์เซอร์ / ขนาดหน้าจอมือถือ / ชื่อเว็บ / ฟอนต์ Google ===== -->
+<!-- ===== ส่วนหัวเว็บ (head): สีแถบเบราว์เซอร์ / ขนาดหน้าจอมือถือ / ชื่อเว็บ / ฟอนต์ Google ===== -->
+<!-- ===== ส่วนหัวเว็บ (head): สีแถบเบราว์เซอร์ / ขนาดหน้าจอมือถือ / ชื่อเว็บ / ฟอนต์ Google ===== -->
+<!-- ===== ส่วนหัวเว็บ (head): สีแถบเบราว์เซอร์ / ขนาดหน้าจอมือถือ / ชื่อเว็บ / ฟอนต์ Google ===== -->
+<meta name="theme-color" content="#2f2a4a">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ตารางสอน · Class Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- ===== CSS: หน้าตาทั้งหมดของเว็บ แก้สี/ขนาด/ระยะห่างที่นี่ ===== -->
+<style>
+/* ตัวแปรสีหลัก (โหมดสว่าง): --bg พื้นหลัง, --card การ์ด, --tx ตัวอักษร, --ac สีเน้น(ชมพู) แก้สีทั้งเว็บได้ที่บรรทัดนี้ */
+:root{--bg:#fff7ec;--card:#fff;--tx:#3a3350;--mut:#6f6788;--bd:#f1e2cc;--ac:#d93a6a;--soft:#ffeef3;--hero:#3a3350;--herotx:#fff7ec;color-scheme:light}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+:root{--fh:"Kanit","Sarabun","Noto Sans Thai",system-ui,sans-serif;--fb:"IBM Plex Sans Thai","Sarabun","Noto Sans Thai",system-ui,sans-serif}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.6 var(--fb);-webkit-font-smoothing:antialiased}
+#app{max-width:62rem;margin:0 auto;padding:max(.5rem,env(safe-area-inset-top)) .75rem 2.5rem}
+h3{margin:.6rem 0;font-size:1.1rem}
+button,select,input{font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:.9rem;padding:.35rem .8rem;min-height:2.5rem}
+input,select{font-size:max(16px,1rem)}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+.hint{color:var(--mut);font-size:.85rem;margin:.5rem 0}
+.ld{text-align:center;padding:4rem 0;color:var(--mut)}
+/* banner */
+.hero{background:var(--hero);color:var(--herotx);border-radius:1.4rem;padding:1rem;margin:.25rem 0 .6rem;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;gap:.75rem;align-items:flex-start}
+.hero h1{margin:0;font-size:clamp(1.15rem,4.6vw,1.75rem);line-height:1.25;font-weight:700;letter-spacing:.01em}
+.hero p{margin:.3rem 0 0;font-size:.875rem;opacity:.82}
+.hero-b{display:flex;gap:.4rem;flex:none}
+.hero-b button{background:rgba(255,255,255,.15);border:0;color:inherit;min-height:2.25rem;padding:.2rem .75rem;border-radius:999px;font-size:.875rem}
+.stubs{display:flex;gap:.25rem;margin-top:1rem;align-items:flex-end}
+.stubs span{flex:1;text-align:center;font-size:.72rem;font-weight:700;color:#3a3350;border-radius:.6rem .6rem 0 0;height:1.2rem;padding-top:.05rem}
+.stubs span.t{height:1.75rem;padding-top:.3rem}
+.today{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;background:var(--card);border:2px solid var(--bd);border-radius:1rem;padding:.5rem .8rem;margin:0 0 .6rem;font-size:.95rem}
+.pill{background:var(--soft);color:var(--ac);font-weight:700;border-radius:999px;padding:.1rem .7rem;white-space:nowrap}
+/* toolbar */
+.bar{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.4rem 0}
+.mn{display:flex;gap:.4rem;align-items:center;min-width:0}
+.mn button{width:2.5rem;padding:0;font-size:1.3rem;line-height:1}
+.mn .ttl{width:auto;padding:0 .9rem;font-size:1.05rem;font-weight:700;white-space:nowrap}
+.gh{font-weight:700;color:var(--ac)}
+/* tabs */
+.tabs{display:flex;gap:.4rem;margin:.2rem 0 .8rem}
+.tabs button{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.3rem 1rem}
+.tabs button i{font-style:normal}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin:.2rem 0 .7rem}
+.seg{display:inline-flex;background:var(--card);border:2px solid var(--bd);border-radius:999px;padding:.15rem}
+.seg button{border:0;background:none;border-radius:999px;padding:.2rem .95rem;min-height:2.2rem}
+.seg button.on{background:var(--ac);color:#fff;font-weight:700}
+.sw2{display:inline-flex;align-items:center;gap:.45rem;font-size:.875rem;cursor:pointer}
+.sw2 input{width:1.15rem;height:1.15rem;min-height:0;accent-color:var(--ac);padding:0}
+.gl{font-size:.85rem;color:var(--ac);font-weight:700;text-decoration:none;padding:.3rem 0}
+.nav{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+/* month grid */
+.wrap{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}
+.wd{text-align:center;color:#3a3350;font-weight:700;border-radius:.8rem;padding:.2rem 0;font-size:.9rem}
+.day{min-height:5.6rem;background:var(--card);border:2px solid var(--bd);border-radius:1rem;padding:.35rem;display:flex;flex-direction:column;gap:.2rem}
+.day.td{box-shadow:0 0 0 3px var(--ac)}
+.day.of{background:color-mix(in srgb,#b79af5 25%,var(--card))}
+.dn{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.dn button{padding:0 .6rem;border:0;background:none;color:var(--ac);font-size:1.25rem;line-height:1;min-height:0}
+.cs{display:flex;flex-direction:column;gap:.2rem;flex:1;min-width:0}
+.chip{display:inline-block;text-align:left;font-size:.82rem;padding:.2rem .5rem;border-radius:.65rem;border:2px solid transparent;color:#3a3350;min-height:0}
+button.chip{width:100%}
+.chip.done{border-color:#2e9e5b;font-weight:700}
+.chip.moved{text-decoration:line-through;opacity:.6}
+.chip.mk{border:2px dashed #3b6fd4}
+.bn{display:block;width:100%;text-align:left;font-size:.76rem;font-weight:700;padding:.1rem .4rem;border-radius:.55rem;border:0;color:#3a3350;min-height:0}
+.bn.ev{background:#c9e4ff}.bn.off{background:#e3d1ff}.bn.hol{background:#ffd6d6}
+.bn.gc{background:var(--card);color:var(--tx);border:2px solid #2f9e8f;font-weight:600}
+/* compact month (phone) */
+.grid.cm{gap:.25rem}
+.grid.cm .em{min-height:0}
+.grid.cm .wd{font-size:.8rem}
+.grid.cm .day{min-height:3.6rem;padding:.3rem .1rem;align-items:center;justify-content:flex-start;gap:.25rem;border-radius:.8rem;font-size:1rem}
+.grid.cm .day.sel{background:var(--soft);border-color:var(--ac)}
+.grid.cm .day.td .n{color:var(--ac);font-weight:700}
+.dts{display:flex;flex-wrap:wrap;gap:.2rem;justify-content:center;line-height:1}
+.dt{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;border:1.5px solid rgba(58,51,80,.35)}
+.dt.ev{background:#9cc8ff;border-radius:2px}.dt.off{background:#c3a6f7;border-radius:2px}.dt.hol{background:#ff9d9d;border-radius:2px}
+.dt.gc{background:transparent;border:2px solid #2f9e8f}
+.dt.mv{opacity:.35}.dt.ok{border:2px solid #2e9e5b}
+.dp{background:var(--card);border:2px solid var(--bd);border-radius:1.1rem;padding:.2rem .8rem .7rem;margin-top:.7rem}
+.dp-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+/* item rows */
+.it{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:.9rem;padding:.45rem .7rem;min-height:2.8rem;margin:.3rem 0;color:var(--tx)}
+.it .sw{width:.95rem;height:.95rem;border-radius:50%;flex:none;border:1.5px solid rgba(58,51,80,.35)}
+.it .ic{flex:none}
+.it .tm{font-size:.85rem;color:var(--mut);white-space:nowrap}
+.it .nmv{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.3}
+.it small{color:var(--mut);font-size:.78rem}
+.it em{font-style:normal;font-size:.78rem;color:var(--mut);text-align:right}
+.it.done{border-color:#2e9e5b}.it.done em{color:#2e9e5b;font-weight:700}
+.it.moved b{text-decoration:line-through;opacity:.65}
+.it.mk{border:2px dashed #3b6fd4}
+.it.ev{background:#e0efff;color:#3a3350}.it.off{background:#ece2ff;color:#3a3350}.it.hol{background:#ffe3e3;color:#3a3350}
+.it.gc{border-color:#2f9e8f}
+.it>b{flex:1;min-width:0}
+/* agenda */
+.ag-d{display:flex;gap:.75rem;margin:.55rem 0}
+.ag-h{flex:none;width:3.6rem;border-radius:1rem;text-align:center;padding:.4rem 0;color:#3a3350;align-self:flex-start}
+.ag-h b{display:block;font-size:1.5rem;line-height:1.1}.ag-h span{font-size:.8rem}
+.ag-d.td .ag-h{outline:3px solid var(--ac);outline-offset:2px}
+.ag-b{flex:1;min-width:0}
+.ag-b .none{color:var(--mut);font-size:.85rem;margin:.55rem 0}
+.add{background:none;border:2px dashed var(--bd);color:var(--mut);width:100%;min-height:2.2rem;font-size:.85rem}
+/* tables */
+table{border-collapse:collapse;width:100%;background:var(--card)}
+td,th{border:1px solid var(--bd);padding:.4rem;text-align:left;vertical-align:top}
+th{background:#ffe9a8;color:#3a3350}
+td input,td select{width:100%}
+.tot td{font-weight:700}
+.rs td,.rs th{font-size:.9rem}
+.ops label{display:inline-block;margin-right:.7rem}
+.brush{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .6rem}
+.brush button{color:#3a3350;min-height:2.3rem;padding:.2rem .8rem}
+.brush button.on{outline:3px solid var(--ac);font-weight:700}
+.gt{table-layout:fixed;min-width:29rem;width:100%;border-collapse:separate;border-spacing:3px;background:none}
+.gt th,.gt td{border:0;border-radius:.65rem;padding:.35rem .1rem;text-align:center;vertical-align:middle;font-size:.8rem;line-height:1.3}
+.gt th{color:#3a3350}
+.gt th.tc{width:3rem;background:var(--card);border:1px solid var(--bd);font-size:.72rem;color:var(--mut);position:sticky;left:0;z-index:1}
+.gt td.gc{background:var(--card);border:2px solid var(--bd);height:2.9rem;color:#3a3350;font-weight:600}
+.gt td.gc{font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt td.blk{background:repeating-linear-gradient(45deg,#e4e1ea,#e4e1ea 6px,#d3cfdd 6px,#d3cfdd 12px);color:#6b6580;font-weight:400;border-color:transparent}
+.gt [data-act]{cursor:pointer}
+.gt th.tc[data-act]{text-decoration:underline dotted;text-underline-offset:3px}
+.gt .gx{width:2.4rem;background:none;border:0;padding:0}
+.gt td.gx{vertical-align:middle}
+.rm,.rb{width:2.1rem;min-height:2.1rem;padding:0;font-size:1.25rem;line-height:1;border-radius:50%}
+.rm{color:#c0304f;border-color:#f3c3cf}
+.rb{width:100%;border-radius:.65rem;color:var(--ac);border-style:dashed}
+.gt td.gn{background:none;border:0;text-align:left;color:var(--mut);padding-left:.5rem}
+.pc{max-width:46rem;margin:0 auto;background:var(--card);border:3px solid;border-radius:1.4rem;overflow:hidden}
+.hd2{padding:.8rem 1rem;font-size:1.1rem;color:#3a3350}.bd{padding:.8rem 1rem}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.tile{border-radius:.9rem;padding:.5rem;background:var(--bg);text-align:center}.tile b{font-size:1.5rem}
+.msg{font-weight:700;text-align:center}
+.chip.plan{}
+/* dialog + toast */
+dialog{border:2px solid var(--bd);border-radius:1.4rem;background:var(--card);color:var(--tx);max-width:23rem;width:92%;padding:1.1rem;max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(30,24,50,.5)}
+dialog label{display:block;margin:.5rem 0}
+.r{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.8rem}
+#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:.5rem 1.1rem;border-radius:999px;font-size:.875rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+#toast.on{opacity:1}
+@media(max-width:700px){
+#app{padding-left:.6rem;padding-right:.6rem;padding-bottom:6rem}
+.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;gap:0;background:var(--card);border-top:1px solid var(--bd);padding:.3rem .4rem calc(.3rem + env(safe-area-inset-bottom,0px));z-index:20;justify-content:space-around}
+.tabs button{flex:1;flex-direction:column;gap:0;border:0;background:none;border-radius:.8rem;padding:.2rem 0;font-size:.75rem;min-height:3rem}
+.tabs button i{font-size:1.3rem;line-height:1.2}
+.tabs button.on{background:var(--soft);color:var(--ac)}
+#toast{bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+.rs,.fl,.rs tbody,.fl tbody{display:block}
+.rs tr:first-child{display:none}
+.rs tr,.fl tr{display:flex;flex-wrap:wrap;gap:.25rem;margin-bottom:.5rem;border:1px solid var(--bd);border-radius:.6rem;padding:.4rem}
+.rs td,.fl td{border:0;padding:.1rem .4rem}
+.rs td:first-child,.rs td[data-l="วันที่เรียน"]{flex:1 1 100%}
+.rs td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}
+.fl td{flex:1 1 40%;padding:0}
+.chip{font-size:.85rem}
+}
+/* fonts: Kanit = หัวข้อ/ปุ่ม/ตัวเลข, IBM Plex Sans Thai = เนื้อหา */
+h1,h3,.ttl,.pill,.wd,.stubs span,.tabs button,button,.ag-h,.tile b,.hd2,th,.dn,.gh,.bn{font-family:var(--fh)}
+.it,.chip,.gt td.gc,.hint,.tm,.nmv small{font-family:var(--fb)}
+.hero h1{letter-spacing:0;font-weight:600}
+h3{font-weight:500}
+button{font-weight:400}
+.p,.tabs button.on,.seg button.on,.gh{font-weight:600}
+.ag-h b,.tile b{font-weight:600}
+.dng{display:block;width:100%;margin-top:.8rem;background:none;color:#c0304f;border-color:#f3c3cf}
+/* per-student summary */
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---------- หน้าสรุปรายคน (แนวนอน) ---------- */
+.sx-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.7rem}
+.sx-pick{display:flex;gap:.4rem;overflow-x:auto;flex:1;min-width:0;padding:.15rem .1rem;scrollbar-width:thin}
+.sx-pick button{flex:none;display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.2rem .9rem .2rem .6rem;min-height:2.3rem;white-space:nowrap}
+.sx-pick button i{width:.8rem;height:.8rem;border-radius:50%;border:1.5px solid rgba(58,51,80,.35)}
+.sx-pick button.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.sx{max-width:64rem;margin:.3rem auto;background:var(--card);border-radius:1.6rem;overflow:hidden;box-shadow:0 .6rem 1.6rem rgba(58,51,80,.14);border:1px solid var(--bd);display:grid;grid-template-columns:15.5rem 1fr}
+.sx-side{background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 65%,#fff));color:#3a3350;padding:1.3rem 1.1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;text-align:center}
+.sx-id small{display:block;font-size:.8rem;opacity:.75}
+.sx-id h2{margin:.1rem 0 .35rem;font:600 1.7rem/1.2 var(--fh)}
+.sx-c{display:inline-block;background:rgba(255,255,255,.7);border-radius:999px;padding:.05rem .8rem;font-size:.85rem;font-weight:600}
+.sx-ring{--p:0;width:7.2rem;height:7.2rem;border-radius:50%;background:conic-gradient(#2e9e5b calc(var(--p)*1%),rgba(255,255,255,.6) 0);display:grid;place-items:center;flex:none}
+.sx-ring>div{width:5.5rem;height:5.5rem;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.sx-ring b{font:600 1.4rem var(--fh);color:var(--tx)}.sx-ring span{font-size:.72rem;color:var(--mut)}
+.sx-hrs{background:rgba(255,255,255,.72);border-radius:1.1rem;padding:.4rem 1.3rem;line-height:1.15}
+.sx-hrs b{display:block;font:600 1.9rem var(--fh)}.sx-hrs span{font-size:.78rem}
+.sx-main{padding:1.1rem 1.2rem 1.3rem;min-width:0}
+.sx-msg{margin:0 0 .8rem;text-align:center;font:500 1rem var(--fh);background:var(--soft);color:var(--ac);border-radius:.9rem;padding:.5rem .8rem}
+.sx-ts{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.sx-t{background:var(--bg);border-radius:1rem;padding:.55rem .3rem;text-align:center;border-top:.3rem solid var(--k,var(--bd))}
+.sx-t i{font-style:normal;font-size:1rem}
+.sx-t b{display:block;font:600 1.7rem/1.1 var(--fh)}
+.sx-t span{font-size:.76rem;color:var(--mut)}
+.sx-t.k1{--k:#9a8fd1}.sx-t.k2{--k:#2e9e5b}.sx-t.k3{--k:#f0a73a}.sx-t.k4{--k:#3b6fd4}
+.sx-main h4{margin:1.1rem 0 .5rem;font:500 1.05rem var(--fh)}
+.sx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(6rem,1fr));gap:.5rem}
+.sx-r{border:2px solid var(--bd);border-radius:1rem;overflow:hidden;background:var(--card);text-align:center;display:flex;flex-direction:column}
+.sx-d{display:flex;justify-content:center;align-items:baseline;gap:.35rem;padding:.25rem 0;color:#3a3350}
+.sx-d b{font:600 1.25rem/1.1 var(--fh)}.sx-d small{font-size:.8rem;font-weight:600}
+.sx-tm{padding:.35rem .2rem .1rem;font-weight:600;font-size:.82rem;white-space:nowrap}
+.sx-r em{display:block;margin:.2rem .4rem .1rem;font-style:normal;font-size:.72rem;font-weight:600;border-radius:999px;padding:.05rem .3rem;background:var(--soft);color:var(--mut);white-space:nowrap}
+.sx-r small.sub{display:block;font-size:.7rem;color:var(--mut);margin-bottom:.35rem;min-height:1em}
+.sx-r.done{border-color:#2e9e5b}.sx-r.done em{background:#d4f2de;color:#1f6b3f}
+.sx-r.moved{border-color:#f0c27a}.sx-r.moved .sx-tm{text-decoration:line-through;opacity:.6}.sx-r.moved em{background:#ffe8c7;color:#8a5200}
+.sx-r.mk{border:2px dashed #3b6fd4}.sx-r.mk em{background:#dbe8ff;color:#234a9a}
+.sx-r.nx{border-color:var(--ac);box-shadow:0 0 0 2px var(--soft)}.sx-r.nx em{background:var(--ac);color:#fff}
+@media(max-width:760px){
+.sx{display:block;border-radius:1.3rem}
+.sx-pick{flex-basis:100%}
+.sx-side{flex-direction:row;flex-wrap:wrap;justify-content:space-between;text-align:left;padding:.9rem 1rem;gap:.6rem}
+.sx-id{flex:1;min-width:8rem}
+.sx-id h2{font-size:1.4rem}
+.sx-ring{width:4.6rem;height:4.6rem}.sx-ring>div{width:3.5rem;height:3.5rem}.sx-ring b{font-size:1rem}.sx-ring span{font-size:.62rem}
+.sx-hrs{padding:.3rem .8rem}.sx-hrs b{font-size:1.4rem}
+.sx-main{padding:.8rem .8rem 1rem}
+.sx-t{padding:.45rem .15rem}.sx-t b{font-size:1.4rem}.sx-t span{font-size:.68rem}
+}
+.r2{display:flex;gap:.5rem}.r2 label{flex:1;min-width:0}.r2 input{width:100%;min-width:0}
+.ntx{color:var(--ac)!important}
+button.sx-r{font:inherit;color:var(--tx);padding:0;cursor:pointer}
+.sx-r.shift{border-color:#f0a73a}.sx-r.shift em{background:#fff0c2;color:#7a5200}
+.it.shift{border-color:#f0a73a}.it.shift em{color:#8a5200;font-weight:700}
+.chip.shift{border:2px dashed #f0a73a}
+
+/* =====================================================================
+   ชั้นดีไซน์ (Polish layer) — ปรับหน้าตาทั้งแอพ ไม่เปลี่ยนการทำงาน
+   ===================================================================== */
+:root{--ac:#d6336c;--ac2:#f0588c;--ac-grad:linear-gradient(135deg,#f0588c 0%,#d6336c 55%,#b82a63 100%);
+--sh1:0 1px 2px rgba(58,51,80,.06),0 8px 18px -10px rgba(58,51,80,.22);--sh2:0 2px 4px rgba(58,51,80,.06),0 16px 32px -14px rgba(58,51,80,.32);
+--hero-grad:linear-gradient(135deg,#2f2a4a 0%,#46386f 52%,#7a3b78 100%);--bd:#efe3d0;--rad:1.1rem}
+body{background:radial-gradient(50rem 26rem at 8% -8%,color-mix(in srgb,var(--ac) 9%,transparent),transparent 70%),radial-gradient(46rem 28rem at 104% 2%,rgba(124,104,214,.11),transparent 70%),var(--bg);background-attachment:fixed}
+h3,.mn .ttl,.hero h1,.ag-h b,.dp-h h3{font-family:var(--fh)}
+button,select,input{border-width:1.5px;transition:background-color .15s,border-color .15s,box-shadow .15s,transform .12s,color .15s}
+button:not(:disabled):active{transform:scale(.97)}
+@media(hover:hover){button:not(.on):not(.p):hover{border-color:color-mix(in srgb,var(--ac) 45%,var(--bd))}}
+.p,.tabs button.on,.seg button.on,.nav button.on,.sx-pick button.on{background:var(--ac-grad);border-color:transparent;color:#fff;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--ac) 70%,transparent)}
+.seg button.on{box-shadow:0 3px 8px -3px color-mix(in srgb,var(--ac) 70%,transparent)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--hero-grad);border-radius:1.6rem;padding:1.15rem 1.2rem 1.2rem;box-shadow:var(--sh2);isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+.hero::before{width:15rem;height:15rem;right:-4rem;top:-7rem;background:radial-gradient(circle,rgba(255,170,205,.34),transparent 68%)}
+.hero::after{width:12rem;height:12rem;left:28%;bottom:-8rem;background:radial-gradient(circle,rgba(160,190,255,.22),transparent 70%)}
+.hero h1{font-weight:600;letter-spacing:.005em;text-shadow:0 1px 10px rgba(0,0,0,.18)}
+.hero p{opacity:.78;font-size:.86rem}
+.hero-b button{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-weight:500}
+@media(hover:hover){.hero-b button:hover{background:rgba(255,255,255,.26);border-color:transparent}}
+.stubs{gap:.3rem;margin-top:1.1rem}
+.stubs span{opacity:.92;border-radius:.7rem .7rem 0 0;font-weight:600}
+.stubs span.t{opacity:1;box-shadow:0 -4px 12px -2px rgba(255,255,255,.3)}
+
+/* ---------- Today strip ---------- */
+.today{border:0;border-left:.28rem solid var(--ac);border-radius:1rem;box-shadow:var(--sh1);padding:.6rem .9rem;margin-bottom:.8rem}
+.pill{background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ac);font-family:var(--fh);font-weight:500}
+
+/* ---------- Toolbar ---------- */
+.bar{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0 -.4rem;padding:.45rem .4rem}
+.mn button{box-shadow:var(--sh1);border-color:transparent}
+.mn .ttl{font-weight:500;letter-spacing:.01em}
+.gh{box-shadow:var(--sh1);border-color:transparent;font-family:var(--fh);font-weight:500}
+.seg{border-width:1px;box-shadow:var(--sh1)}
+.seg button{font-weight:500}
+select{box-shadow:var(--sh1);border-color:transparent;border-radius:999px;padding-left:1rem}
+.ctl{margin:.35rem 0 .8rem}
+
+/* ---------- Tabs (desktop = แคปซูล, มือถือ = แถบล่าง) ---------- */
+@media(min-width:701px){
+.tabs{display:inline-flex;background:var(--card);padding:.28rem;border-radius:999px;box-shadow:var(--sh1);border:1px solid var(--bd);gap:.15rem;margin:.1rem 0 .9rem}
+.tabs button{border:0;background:transparent;padding:.35rem 1.05rem;font-weight:500}
+.tabs button.on{font-weight:600}
+}
+@media(max-width:700px){
+.tabs{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid color-mix(in srgb,var(--bd) 80%,transparent);box-shadow:0 -10px 30px -14px rgba(58,51,80,.25);border-radius:1.2rem 1.2rem 0 0}
+.tabs button{border-radius:1rem;font-weight:500;color:var(--mut);box-shadow:none}
+.tabs button.on{background:color-mix(in srgb,var(--ac) 13%,transparent);color:var(--ac);box-shadow:none;font-weight:600}
+.tabs button i{transition:transform .2s}.tabs button.on i{transform:translateY(-1px) scale(1.12)}
+}
+
+/* ---------- ปฏิทินเดือน ---------- */
+.wd{font-family:var(--fh);font-weight:500;font-size:.82rem;letter-spacing:.02em;padding:.3rem 0;border-radius:.75rem;opacity:.95}
+.grid{gap:.35rem}
+.day{border:1px solid var(--bd);border-radius:1.1rem;box-shadow:var(--sh1);transition:transform .15s,box-shadow .15s}
+@media(hover:hover){.grid:not(.cm) .day:hover{transform:translateY(-2px);box-shadow:var(--sh2)}}
+.day.td{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac),0 10px 22px -10px color-mix(in srgb,var(--ac) 70%,transparent)}
+.day.td .dn span{background:var(--ac-grad);color:#fff;border-radius:999px;padding:0 .5rem;font-weight:600;line-height:1.5}
+.dn span{font-family:var(--fh);font-weight:500}
+.chip{border-radius:.7rem;font-weight:500;box-shadow:0 1px 0 rgba(58,51,80,.07);border-width:1.5px}
+.chip.done{border-color:#34a869}
+.bn{border-radius:.6rem}
+.grid.cm .day{box-shadow:none;border-width:1px}
+.grid.cm .day.sel{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:var(--ac);box-shadow:0 6px 14px -8px color-mix(in srgb,var(--ac) 70%,transparent)}
+.grid.cm .day.td{box-shadow:0 0 0 2px var(--ac)}
+.grid.cm .day.td .n{background:var(--ac-grad);color:#fff;border-radius:999px;min-width:1.6rem;text-align:center}
+
+/* ---------- การ์ด / รายการ ---------- */
+.dp{border:1px solid var(--bd);border-radius:1.3rem;box-shadow:var(--sh2);padding:.3rem .9rem .8rem}
+.it{border:1px solid var(--bd);border-radius:1rem;box-shadow:var(--sh1);padding:.55rem .8rem;transition:transform .12s,box-shadow .12s}
+@media(hover:hover){button.it:hover{transform:translateY(-1px);box-shadow:var(--sh2)}}
+.it.done{border-color:#34a869;border-left-width:.3rem}
+.it.shift{border-left-width:.3rem}
+.it .tm{font-variant-numeric:tabular-nums;font-weight:500}
+.it .nmv b{font-family:var(--fh);font-weight:500}
+.it em{font-weight:600}
+.ag-d{gap:.85rem;margin:.7rem 0}
+.ag-h{width:3.7rem;border-radius:1.1rem;box-shadow:var(--sh1);padding:.5rem 0}
+.ag-h b{font-weight:600;font-size:1.55rem}
+.ag-d.td .ag-h{outline:0;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ac),var(--sh1)}
+.add{border-width:1.5px;border-radius:.9rem}
+
+/* ---------- ตาราง ---------- */
+.wrap{border-radius:1rem}
+th{background:linear-gradient(180deg,#fff0bd,#ffe6a0)}
+table{border-radius:1rem}
+.gt td.gc{border-width:1.5px;border-radius:.75rem;transition:transform .12s}
+.gt td.gc:active{transform:scale(.96)}
+.gt th.tc{box-shadow:var(--sh1);border-color:transparent}
+
+/* ---------- สรุป ---------- */
+.sx{border:0;box-shadow:var(--sh2);border-radius:1.8rem}
+.sx-side{position:relative;overflow:hidden}
+.sx-side::after{content:"";position:absolute;width:11rem;height:11rem;border-radius:50%;right:-5rem;top:-5rem;background:rgba(255,255,255,.28);pointer-events:none}
+.sx-id h2{font-weight:600}
+.sx-hrs,.sx-c{box-shadow:0 4px 12px -6px rgba(58,51,80,.35)}
+.sx-ring{box-shadow:0 8px 20px -8px rgba(58,51,80,.35)}
+.sx-msg{border:1px solid color-mix(in srgb,var(--ac) 18%,transparent)}
+.sx-t{box-shadow:var(--sh1);border-radius:1.1rem}
+.sx-t b{font-weight:600}
+.sx-r{border:1.5px solid var(--bd);border-radius:1.1rem;box-shadow:var(--sh1);transition:transform .12s,box-shadow .12s}
+@media(hover:hover){.sx-r:hover{transform:translateY(-2px);box-shadow:var(--sh2)}}
+.sx-pick button{box-shadow:var(--sh1);border-color:transparent}
+.sx-pick button.on{box-shadow:0 6px 14px -6px color-mix(in srgb,var(--ac) 70%,transparent)}
+.pc{border-width:2px;border-radius:1.6rem;box-shadow:var(--sh2)}
+.tile{box-shadow:var(--sh1)}
+
+/* ---------- Dialog / Toast ---------- */
+dialog{border:0;border-radius:1.7rem;box-shadow:0 30px 70px -20px rgba(30,24,50,.55);padding:1.3rem}
+dialog::backdrop{background:rgba(30,24,50,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog h3{font-size:1.2rem}
+dialog input,dialog select{background:color-mix(in srgb,var(--bg) 60%,var(--card))}
+#toast{box-shadow:var(--sh2);font-weight:500;padding:.55rem 1.2rem}
+.ld{font-family:var(--fh);letter-spacing:.02em}
+::selection{background:color-mix(in srgb,var(--ac) 30%,transparent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- ภาพรวมทุกคน (ตารางสรุป → การ์ดบนมือถือ) ---------- */
+.rs .sw{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.45rem;vertical-align:-.05rem;border:1.5px solid rgba(58,51,80,.3)}
+.rs td:first-child b{font-family:var(--fh);font-weight:500;font-size:1.02rem}
+@media(min-width:701px){
+.wrap:has(.rs){overflow:visible}
+.rs{border-collapse:separate;border-spacing:0;border-radius:1.2rem;overflow:hidden;box-shadow:var(--sh2);background:var(--card)}
+.rs th{border:0;font-family:var(--fh);font-weight:500;padding:.65rem .8rem}
+.rs td{border:0;border-top:1px solid var(--bd);padding:.7rem .8rem;vertical-align:middle}
+.rs tr:not(.tot):hover td{background:color-mix(in srgb,var(--ac) 5%,var(--card))}
+.rs th{white-space:nowrap}
+.rs td:first-child{white-space:nowrap;min-width:9.5rem}
+.rs tr.tot{background:color-mix(in srgb,var(--ac) 9%,var(--card))}
+.rs tr.tot td{background:transparent;font-family:var(--fh);font-weight:600}
+}
+@media(max-width:700px){
+.rs tr{background:var(--card);border:1px solid var(--bd);border-radius:1.2rem;box-shadow:var(--sh1);padding:.85rem .8rem;gap:.45rem;margin-bottom:.75rem}
+.rs td{padding:0}
+.rs td:first-child{flex:1 1 100%;display:block;padding-bottom:.15rem}
+.rs td:first-child small{color:var(--mut)}
+.rs td[data-l]:not([data-l="วันที่เรียน"]){flex:1 1 0;min-width:3.5rem;text-align:center;background:var(--bg);border-radius:.85rem;padding:.45rem .15rem;font-family:var(--fh);font-size:1.3rem;font-weight:600;line-height:1.1}
+.rs td[data-l]::before{display:block;font:400 .66rem/1.3 var(--fb);color:var(--mut);margin-bottom:.15rem;content:attr(data-l)}
+.rs td[data-l="วันที่เรียน"]{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.3rem;padding-top:.35rem;border-top:1px dashed var(--bd);margin-top:.15rem}
+.rs td[data-l="วันที่เรียน"]::before{flex:1 1 100%;margin:0}
+.rs tr.tot{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 14%,var(--card)),var(--card))}
+.rs tr.tot td:first-child{font-family:var(--fh);font-weight:600}
+.rs td.tz{display:none}
+}
+[data-ed] .e-mk,[data-ed] .e-mt{display:none}
+[data-ed][data-st="moved"] .e-mk{display:block}
+[data-ed][data-st="moved"] .e-time{display:none}
+[data-ed][data-st="moved"][data-mt="chg"] .e-mt{display:flex}
+.e-mk .ops{margin:.4rem 0}
+/* สีเทาของคลาสที่ "สอนแล้ว" และ "เลื่อน/ยกเลิกที่กำหนดวันชดเชยแล้ว" (.done / .mkd) — อยากเปลี่ยนเฉดเทา แก้ตรงนี้ */
+.chip.done,.chip.mkd{background:#e3e3e7!important;color:#76767f!important;border-color:#c4c4cb!important;box-shadow:none!important}
+.it.done,.sx-r.done,.it.mkd,.sx-r.mkd{border-color:#cfcfd6!important;background:#f1f1f3!important;filter:grayscale(1);opacity:.85}
+.it.done .sw,.it.mkd .sw{background:#b5b5bd!important}.it.done em,.it.done b,.it.done .tm,.it.done small,.it.mkd em,.it.mkd b,.it.mkd .tm,.it.mkd small{color:#7d7d86!important}
+.sx-r.done em,.sx-r.mkd em{background:#e3e3e7!important;color:#76767f!important}
+.sx-r.done .sx-d,.sx-r.mkd .sx-d{background:#c9c9d0!important}
+/* ===== บอร์ด: ประกาศ + กล่องข้อความ ===== */
+textarea{font:inherit;font-size:max(16px,1rem);color:var(--tx);background:var(--card);border:1.5px solid var(--bd);border-radius:.9rem;padding:.5rem .8rem;width:100%;resize:vertical;min-height:4rem}
+dialog textarea{background:color-mix(in srgb,var(--bg) 60%,var(--card))}
+.tabs button{position:relative}
+.bdg{position:absolute;top:.1rem;right:calc(50% - 1.7rem);min-width:1.1rem;height:1.1rem;border-radius:999px;background:#e5365f;color:#fff;font-size:.68rem;line-height:1.1rem;text-align:center;padding:0 .25rem}
+@media (min-width:701px){.bdg{position:static;margin-left:.2rem}}
+.bd{max-width:44rem}
+.ann,.msg{background:var(--card);border:1px solid var(--bd);border-radius:1rem;padding:.7rem .9rem;margin:.5rem 0;box-shadow:var(--sh1)}
+.ann{border-left:.3rem solid var(--ac)}
+.ann.off{opacity:.55;border-left-color:#b5b5bd}
+.ann h4{margin:0 0 .2rem;font-size:1.02rem}
+.ann p,.msg p{margin:.2rem 0;overflow-wrap:anywhere}
+.ann small,.msg small{color:var(--mut)}
+.ann button{display:block}
+.ann button,.ma button{margin-top:.4rem;font-size:.85rem;min-height:0;padding:.2rem .7rem}
+.mbox{display:flex;flex-direction:column;gap:.5rem}
+.mbox button.p{align-self:flex-end}
+.msg.new{border-left:.3rem solid #e5365f}
+.mh{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.rp{background:var(--soft);border-radius:.8rem;padding:.4rem .7rem;margin-top:.4rem}
+.ma{display:flex;gap:.5rem;justify-content:flex-end}
+.ma .dng{width:auto;display:inline-block;margin-top:.4rem}
+dialog.pop{border-top:.4rem solid var(--ac)}
+.annh{margin-top:0}
+.annp{background:var(--soft);border-radius:1rem;padding:.6rem .8rem;margin:.5rem 0}
+.annp p{margin:.2rem 0;overflow-wrap:anywhere}
+label.ck{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--mut)}
+label.ck input{min-height:0;width:auto}
+.today.err{border-left-color:#c0304f;color:#c0304f;font-weight:600}
+</style></head>
+<!-- ===== ตัวเว็บ: #app = เนื้อหาหลักที่ JavaScript สร้างให้, #dlg = หน้าต่างป๊อปอัป, #toast = ข้อความแจ้งเตือนสั้นๆ ===== -->
+<body><script>
+/* ตัวแปลง: ให้โค้ดเดิมที่เรียก google.script.run ทำงานผ่าน Apps Script API (ไม่ต้องเปิดหน้า script.google.com) */
+const API_URL="https://script.google.com/macros/s/AKfycbwdtFryQiffRxyjS2t6UoiBEwME_bsiZM3DuFED5yJuQVw1pcvDVol1ieRQf9_BGZY/exec";
+(function(){
+function mk(sh,fh){return new Proxy({},{get:function(t,k){
+ if(k==="withSuccessHandler")return function(f){return mk(f,fh)};
+ if(k==="withFailureHandler")return function(f){return mk(sh,f)};
+ return function(){var args=[].slice.call(arguments);
+  fetch(API_URL,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:k,args:args})})
+  .then(function(r){return r.json()})
+  .then(function(j){if(j&&j.ok){if(sh)sh(j.result)}else if(fh)fh({message:(j&&j.error)||"error"})})
+  .catch(function(e){if(fh)fh(e)})}}})}
+window.google={script:{run:mk()}};
+})();
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script>
+<div id="app"></div><dialog id="dlg"></dialog><div id="toast"></div>
+<script>
+// ===== 1) ค่าคงที่พื้นฐาน: ชื่อวัน/เดือนภาษาไทย (TH, DF, MS, MN) และสีประจำวัน (WC) =====
+const TH=["อา","จ","อ","พ","พฤ","ศ","ส"],DF=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],
+MN=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+// S = ข้อมูลทั้งหมดของระบบ (เก็บลง Google Sheet): students นักเรียน | sched ตารางประจำสัปดาห์รายเดือน | ses สถานะรายครั้ง (สอนแล้ว/เลื่อน/ชดเชย/หมายเหตุ) | extra คลาสเพิ่มพิเศษ | ev กิจกรรม/วันหยุด
+let S={students:[],sched:{"0000-00":[]},ses:{},extra:[],ev:[]};
+// ตัวแปรสถานะหน้าจอ: ym=[ปี,เดือน] ที่กำลังดู, tab=แท็บปัจจุบัน, L=รายการคลาสของเดือนนี้
+const now=new Date();let ym=[now.getFullYear(),now.getMonth()],tab="cal",L=[],store=null,timer;
+// ===== 2) ฟังก์ชันช่วยเล็กๆ: $ เลือก element, esc ป้องกันตัวอักษรพิเศษ, pad เติมศูนย์, hrs คำนวณชั่วโมง, tm แปลงเวลาให้เป็น HH:MM =====
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),dk=(y,m,d)=>y+"-"+pad(m+1)+"-"+pad(d),uid=()=>Math.random().toString(36).slice(2,8);
+const hrs=(a,b)=>{const f=t=>{const p=t.split(":");return +p[0]+p[1]/60};return Math.max(0,f(b)-f(a))};
+const nm=id=>(S.students.find(s=>s.id==id)||{name:"?"}).name;
+const tm=(v,o)=>{const m=String(v).trim().replace(/[.,]/,":").match(/^(\d{1,2}):?(\d{2})?$/);if(!m)return o;const h=+m[1],n=+(m[2]||0);return h>23||n>59?o:pad(h)+":"+pad(n)};
+// grey = ถ้าคลาสถูกเลื่อน/ยกเลิก และ "มีวันชดเชยแล้ว" ให้เติมคลาส mkd (CSS จะทำให้เป็นสีเทา)
+// cls = ชื่อคลาส CSS ตามสถานะ: plan ตามตาราง | shift เปลี่ยนเวลา | done สอนแล้ว | moved เลื่อน | mk นัดชดเชย
+const grey=o=>o.t!="m"&&o.v.st=="moved"&&o.v.mk?" mkd":"";
+const cls=o=>o.t=="m"?(o.v.mdone?"done":"mk"):(o.v.st||"plan");
+// ADMIN = โหมดแอดมิน (ใส่รหัสแล้วเป็น true) / PIN = รหัสที่ใส่ / CAL = ข้อมูล Google Calendar / fs = ขนาดตัวอักษร (90=เล็ก)
+let ADMIN=false,PIN="",sumMode="all",sumSid="",loaded=false,showAll=false,brush="",CAL=[],calOn=true,calErr=false,view=null,fs=90,selDay=null,calSid="";
+const MS=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],fmtD=D=>(+D.slice(8))+" "+MS[+D.slice(5,7)-1]+" "+(+D.slice(0,4)+543);
+const curView=()=>view||(narrow()?"agenda":"month"),sd=()=>selDay&&selDay.startsWith(mk_())?selDay:(T0().startsWith(mk_())?T0():dk(ym[0],ym[1],1));
+// ===== 3) การตั้งค่าส่วนตัวของผู้ใช้ (จำในเบราว์เซอร์): มุมมอง ขนาดอักษร ธีม =====
+function prefLoad(){try{const p=JSON.parse(localStorage.getItem("sched_prefs")||"{}");if(p.view)view=p.view;if(p.calOn===false)calOn=false;if(p.fs)fs=p.fs}catch(e){}}
+function prefSave(){try{localStorage.setItem("sched_prefs",JSON.stringify({view,calOn,fs}))}catch(e){}}
+function prefApply(){document.documentElement.style.fontSize=(fs*1.06).toFixed(1)+"%";document.documentElement.removeAttribute("data-theme")}   // ใช้โหมดสว่างอย่างเดียว
+const narrow=()=>matchMedia("(max-width:700px)").matches;
+// toast = แสดงข้อความเล็กๆ ที่มุมจอแล้วหายเอง
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+// ===== 4) โหลด/บันทึกข้อมูล: cGet/cSet = แคชในเครื่อง, load = ดึงจาก Google Sheet, save = ส่งไปบันทึก (หน่วง ~1 วินาที) =====
+const cGet=()=>{try{return localStorage.getItem("sched_v1")}catch(e){return null}},cSet=v=>{try{localStorage.setItem("sched_v1",v)}catch(e){}};
+// mig = ปรับโครงสร้างข้อมูลเก่าให้เข้ากับเวอร์ชันใหม่ (รันตอนโหลด)
+function mig(){if(S.slots&&!S.sched){S.sched={"0000-00":S.slots};delete S.slots}if(!S.ev)S.ev=[];if(!S.ann)S.ann=[];
+if(!S.sched)S.sched={};
+if(!S.strict){const nx=m=>{let y=+m.slice(0,4),n=+m.slice(5)+1;if(n>12){n=1;y++}return y+"-"+pad(n)},
+cur=now.getFullYear()+"-"+pad(now.getMonth()+1),real=Object.keys(S.sched).filter(k=>k!="0000-00").sort(),ms=real.slice();
+Object.keys(S.ses||{}).forEach(k=>{if(/^\d{4}-\d{2}/.test(k))ms.push(k.slice(0,7))});(S.extra||[]).forEach(x=>ms.push(String(x.date).slice(0,7)));
+ms.sort();const first=ms[0]&&ms[0]<cur?ms[0]:cur,last=real.length&&real[real.length-1]>cur?real[real.length-1]:cur,
+inh=m=>{const ks=Object.keys(S.sched).filter(k=>k<=m).sort();return ks.length?S.sched[ks[ks.length-1]]:[]};
+for(let m=first,g=0;m<=last&&g<240;m=nx(m),g++)if(!S.sched[m])S.sched[m]=JSON.parse(JSON.stringify(inh(m)));
+delete S.sched["0000-00"];S.strict=1}}
+// offD = วันนี้ครูหยุดไหม | evOn = กิจกรรม/วันหยุดของวันนั้น | PC = จานสีประจำนักเรียน | sc = สีของนักเรียนแต่ละคน
+const offD=D=>S.ev.some(e=>e.k=="off"&&D>=e.date&&D<=(e.end||e.date)),evOn=D=>S.ev.filter(e=>D>=e.date&&D<=(e.end||e.date));
+const PC=["#ffd1dc","#fff0a8","#c9f0c0","#c9e4ff","#e3d1ff","#ffd9a8","#bdf0e8","#f9c9f2"],WC=["#ffc9c9","#fff0a8","#ffd1ec","#c9f0c0","#ffd9a8","#c9e4ff","#e3d1ff"];
+const sc=id=>PC[Math.max(0,S.students.findIndex(s=>s.id==id))%PC.length];
+const mark=o=>o.t=="m"?(o.v.mdone?"✓ ↻ ":"↻ "):(o.v.st=="done"?"✓ ":o.v.st=="moved"?"↷ ":o.os?"⏱ ":"");
+const T0=()=>dk(now.getFullYear(),now.getMonth(),now.getDate());
+const mk_=()=>ym[0]+"-"+pad(ym[1]+1);
+// ===== 5) ตารางประจำสัปดาห์: slotsOf อ่านตารางของเดือน (สืบทอดจากเดือนก่อน), own แก้เฉพาะเดือนนี้ =====
+function slotsOf(key){return S.sched[key]||[]}
+function own(){const key=mk_();if(!S.sched[key])S.sched[key]=JSON.parse(JSON.stringify(slotsOf(key)));return S.sched[key]}
+// saveErr = ข้อความผิดพลาดล่าสุดตอนบันทึกลงชีต (แสดงเป็นแถบสีแดงด้านบนจนกว่าจะบันทึกสำเร็จ)
+let saveErr="",saving=false,pendingSave=false;
+// save = สั่งบันทึก (หน่วง 0.4 วินาทีรวมการแก้ติดๆ กัน) | doSave = ส่งจริงทีละครั้งเท่านั้น (ถ้ากำลังส่งอยู่ รอส่งต่อหลังเสร็จ)
+// S._v = เลขเวอร์ชันข้อมูลจากชีท: ถ้ามีเครื่องอื่นบันทึกไปก่อน เซิร์ฟเวอร์จะปฏิเสธ ไม่เขียนทับกัน
+function save(){if(!ADMIN)return;clearTimeout(timer);timer=setTimeout(doSave,400)}
+function doSave(){if(!ADMIN)return;if(saving){pendingSave=true;return}saving=true;toast("กำลังบันทึก…");
+google.script.run.withFailureHandler(e=>{saving=false;pendingSave=false;const msg=String(e&&e.message||e),bad=msg.includes("PIN");saveErr=bad?"รหัสแอดมินไม่ถูกต้อง กรุณาเข้าโหมดแอดมินใหม่":msg;toast("⚠️ บันทึกไม่สำเร็จ");if(bad){ADMIN=false;PIN=""}render()})
+.withSuccessHandler(v=>{saving=false;if(typeof v=="number")S._v=v;saveErr="";toast("บันทึกแล้ว ✓");schedRep();if(pendingSave){pendingSave=false;doSave()}else render()}).saveData(JSON.stringify(S),PIN)}
+// reloadData = ทิ้งข้อมูลในหน้านี้แล้วดึงจากชีทใหม่ (ใช้เมื่อบันทึกชนกับอีกเครื่อง)
+function reloadData(){pendingSave=false;clearTimeout(timer);google.script.run.withSuccessHandler(v=>{if(v){try{S=JSON.parse(v);cSet(v)}catch(e){}}mig();saveErr="";render();toast("โหลดข้อมูลล่าสุดแล้ว")}).withFailureHandler(()=>toast("โหลดข้อมูลไม่สำเร็จ")).getData()}
+function load(){const c=cGet();if(c){try{S=JSON.parse(c);mig();loaded=true;render();annCheck()}catch(e){}}
+google.script.run.withSuccessHandler(v=>{if(v){try{S=JSON.parse(v);cSet(v)}catch(e){}}mig();loaded=true;render();annCheck()}).withFailureHandler(()=>{loaded=true;render();toast("โหลดข้อมูลไม่สำเร็จ")}).getData()}
+// ===== 6) สร้างรายการคลาสจริงของเดือน (หัวใจของระบบ) =====
+// รวม: คลาสตามตารางประจำ (r) + คลาสเพิ่มพิเศษ (x) + นัดชดเชย (m) แล้วใส่สถานะจาก S.ses
+// ถ้าสถานะ = เปลี่ยนเวลา จะเก็บเวลาเดิมไว้ใน os/oe | นัดชดเชยใช้เวลาใหม่ ms/me ถ้ามี
+function sessions(y,m){const out=[],n=new Date(y,m+1,0).getDate(),pre=y+"-"+pad(m+1);
+for(let d=1;d<=n;d++){const D=dk(y,m,d),w=new Date(y,m,d).getDay();if(!offD(D))slotsOf(pre).filter(x=>x.d==w&&!x.b&&!S.extra.some(z=>z.date==D&&z.sid==x.sid&&z.s==x.s&&z.e==x.e)).forEach(x=>out.push({k:D+"|"+x.id,date:D,sid:x.sid,s:x.s,e:x.e,t:"r"}))}
+S.extra.filter(x=>x.date.startsWith(pre)).forEach(x=>out.push({k:"x"+x.id,date:x.date,sid:x.sid,s:x.s,e:x.e,t:"x",id:x.id}));
+out.forEach(o=>{o.v=S.ses[o.k]||{};if(o.v.ns&&o.v.ne&&o.v.st!="moved"){o.os=o.s;o.oe=o.e;o.s=o.v.ns;o.e=o.v.ne}});
+for(let i=out.length-1;i>=0;i--)if(out[i].v.st=="del")out.splice(i,1);
+for(const k in S.ses){const v=S.ses[k];if(v.st=="moved"&&v.mk&&v.mk.startsWith(pre))out.push({k:"m|"+k,ok:k,date:v.mk,sid:v.sid,s:v.ms||v.s,e:v.me||v.e,t:"m",v,os:v.ms?v.s:undefined,oe:v.ms?v.e:undefined})}
+return out.sort((a,b)=>a.date+a.s<b.date+b.s?-1:1)}
+// stats = สรุปรายคนของเดือน: ตามตาราง/สอนแล้ว/เลื่อน/รอชดเชย/ชั่วโมงรวม (ใช้ในแท็บ "สรุป")
+function stats(){const R={};S.students.forEach(s=>R[s.id]={n:s,plan:0,done:0,moved:0,pend:0,left:0,h:0,dates:[]});
+L.forEach(o=>{const r=R[o.sid];if(!r)return;r.dates.push([o.date,cls(o)+grey(o)]);
+if(o.t=="m"){if(o.v.mdone){r.done++;r.h+=hrs(o.s,o.e)}return}
+r.plan++;if(!o.v.st||o.v.st=="plan"||o.v.st=="shift")r.left++;if(o.v.st=="done"){r.done++;r.h+=hrs(o.s,o.e)}else if(o.v.st=="moved"){r.moved++;if(!(o.v.mk&&o.v.mdone))r.pend++}});
+return Object.values(R).filter(r=>!r.n.x||r.dates.length)}
+// dw = วันที่ → วันในสัปดาห์ (0=อาทิตย์)
+const dw=D=>new Date(+D.slice(0,4),+D.slice(5,7)-1,+D.slice(8)).getDay();
+// ===== 7) Google Calendar (เห็นเฉพาะแอดมิน): GC_URL = ลิงก์เปิดปฏิทิน, gcTab = หน้าแท็บ Google =====
+const GC_URL="https://calendar.google.com/calendar/embed?src=c1ab8762a05fc39dcda2c3f9f0375741d388c5f550094de0a6ec70add6e85c01%40group.calendar.google.com&ctz=Asia%2FBangkok";
+// EV = ประเภทกิจกรรม: ev กิจกรรม | hol วันหยุดราชการ | off ครูหยุด
+const EV={ev:["📌","กิจกรรม"],hol:["🏛️","วันหยุดราชการ"],off:["🌴","วันหยุดพิเศษของครู"]},evi=k=>(EV[k]||EV.ev)[0];
+function gcTab(){const[y,m]=ym,n=new Date(y,m+1,0).getDate();let h='<div class="ctl"><b>📆 ปฏิทิน Google</b><a class="gl" href="'+GC_URL+'" target="_blank" rel="noopener">เปิดใน Google Calendar ↗</a></div>',c=0;
+for(let d=1;d<=n;d++){const D=dk(y,m,d),g=gcOn(D);if(!g.length)continue;c++;const w=new Date(y,m,d).getDay();
+h+='<article class="ag-d'+(D==T0()?" td":"")+'"><div class="ag-h" style="background:'+WC[w]+'"><b>'+d+'</b><span>'+DF[w].replace("วัน","")+'</span></div><div class="ag-b">'+g.map(e=>'<button class="it gc" data-act="gcd" data-i="'+CAL.indexOf(e)+'"><span class="ic">📆</span>'+(e.s?'<span class="tm">'+e.s+(e.n?"–"+e.n:"")+'</span>':"")+'<b>'+esc(e.t)+'</b></button>').join("")+'</div></article>'}
+if(!c)h+='<p class="hint">'+(calErr&&!CAL.length?"โหลด Google Calendar ไม่สำเร็จ (เจ้าของสคริปต์ต้องกดอนุญาตสิทธิ์ก่อน)":"เดือนนี้ไม่มีกิจกรรมใน Google Calendar")+'</p>';
+return h+'<p class="hint">แสดงแยกจากตารางสอน · ข้อมูลอัปเดตทุกประมาณ 30 นาที</p>'}
+// ===== 8) แท็บ "ปฏิทิน": มุมมองรายการ(agenda) / เดือนแบบกะทัดรัด(มือถือ) / เดือนเต็ม(คอม) =====
+const crs=id=>(S.students.find(s=>s.id==id)||{course:""}).course||"",
+gcOn=D=>CAL.filter(e=>D>=e.d&&D<=(e.e||e.d)).sort((a,b)=>(a.s||"")<(b.s||"")?-1:1),
+stLbl=o=>o.t=="m"?(o.v.mdone?"ชดเชยแล้ว ✓":"นัดชดเชย"):o.v.st=="done"?"สอนแล้ว ✓":o.v.st=="shift"?"เปลี่ยนเวลา":o.v.st=="moved"?"เลื่อน/ยกเลิก"+(o.v.mk?" → "+fmtD(o.v.mk):""):"",
+wdOf=D=>new Date(+D.slice(0,4),+D.slice(5,7)-1,+D.slice(8)).getDay();
+// dayItems = รายการของวันหนึ่งๆ | dots = จุดสีในปฏิทินกะทัดรัด | dayPanel = กล่องรายละเอียดของวันที่เลือก
+function dayItems(D){return evOn(D).map(e=>(ADMIN?'<button class="it '+e.k+'" data-act="evt" data-id="'+e.id+'">':'<div class="it '+e.k+'">')+'<span class="ic">'+evi(e.k)+'</span><b>'+esc(e.title)+'</b>'+(ADMIN?"</button>":"</div>")).join("")+
+LC().filter(o=>o.date==D).map(o=>'<button class="it cl '+cls(o)+grey(o)+'" data-act="chip" data-k="'+o.k+'"><i class="sw" style="background:'+sc(o.sid)+'"></i><span class="tm">'+o.s+'–'+o.e+'</span><span class="nmv"><b>'+esc(nm(o.sid))+'</b><small>'+esc(crs(o.sid))+(o.os?' · เดิม '+o.os+'–'+o.oe:"")+'</small>'+(o.v.nt?'<small class="ntx">📝 '+esc(o.v.nt)+'</small>':"")+'</span><em>'+stLbl(o)+'</em></button>').join("")}
+function dots(D){const a=[];evOn(D).forEach(e=>a.push('<i class="dt '+e.k+'"></i>'));
+LC().filter(o=>o.date==D).forEach(o=>{const c=cls(o);a.push('<i class="dt'+(c=="done"?" ok":c=="moved"?" mv":"")+'" style="background:'+sc(o.sid)+'"></i>')});return a.slice(0,6).join("")+(a.length>6?"<b>+</b>":"")}
+function dayPanel(D){const w=wdOf(D),it=dayItems(D);return '<section class="dp" style="border-top:.4rem solid '+WC[w]+'"><div class="dp-h"><h3>'+DF[w]+'ที่ '+fmtD(D)+'</h3>'+(ADMIN?'<button class="p" data-act="addx" data-date="'+D+'">+ เพิ่ม</button>':"")+'</div>'+(it||'<p class="hint">ไม่มีคลาสหรือกิจกรรมในวันนี้</p>')+'</section>'}
+// monthCompact = ปฏิทินเดือนแบบเล็ก (มือถือ)
+function monthCompact(){const[y,m]=ym,n=new Date(y,m+1,0).getDate(),f=new Date(y,m,1).getDay(),S0=sd();
+let h='<div class="grid cm">'+TH.map((t,i)=>'<div class="wd" style="background:'+WC[i]+'">'+t+'</div>').join("");
+for(let i=0;i<f;i++)h+='<div class="em"></div>';
+for(let d=1;d<=n;d++){const D=dk(y,m,d);h+='<button class="day'+(D==T0()?" td":"")+(offD(D)?" of":"")+(D==S0?" sel":"")+'" data-act="selday" data-date="'+D+'"><span class="n">'+d+'</span><span class="dts">'+dots(D)+'</span></button>'}
+return h+'</div>'+dayPanel(S0)}
+// monthFull = ปฏิทินเดือนแบบเต็ม (จอใหญ่) แต่ละช่องเป็นป้าย chip ของคลาส
+function monthFull(){const[y,m]=ym,n=new Date(y,m+1,0).getDate(),f=new Date(y,m,1).getDay();
+let h='<div class="wrap"><div class="grid">'+TH.map((t,i)=>'<div class="wd" style="background:'+WC[i]+'">'+DF[i]+'</div>').join("");
+for(let i=0;i<f;i++)h+='<div class="em"></div>';
+for(let d=1;d<=n;d++){const D=dk(y,m,d),ev=evOn(D),w=new Date(y,m,d).getDay();
+h+='<div class="day'+(D==T0()?" td":"")+(offD(D)?" of":"")+'" style="border-top:.35rem solid '+WC[w]+'"><div class="dn"><span>'+d+'</span>'+(ADMIN?'<button data-act="addx" data-date="'+D+'" title="เพิ่ม" aria-label="เพิ่มรายการ">+</button>':"")+'</div><div class="cs">'+
+ev.map(e=>(ADMIN?'<button data-act="evt" data-id="'+e.id+'" class="bn '+e.k+'">':'<div class="bn '+e.k+'">')+(evi(e.k)+" ")+esc(e.title)+(ADMIN?"</button>":"</div>")).join("")+
+LC().filter(o=>o.date==D).map(o=>'<button class="chip '+cls(o)+grey(o)+'" style="background:'+sc(o.sid)+'" data-act="chip" data-k="'+o.k+'">'+mark(o)+o.s+' '+esc(nm(o.sid))+(o.t=="m"?" (ชดเชย)":"")+(o.v.nt?" 📝":"")+'</button>').join("")+'</div></div>'}
+return h+'</div></div>'}
+// agenda = มุมมอง "กำหนดการ" เรียงเป็นรายการตามวัน
+function agenda(){const[y,m]=ym,n=new Date(y,m+1,0).getDate(),lite=!ADMIN&&!showAll;let h="",c=0;
+for(let d=1;d<=n;d++){const D=dk(y,m,d),it=dayItems(D),w=new Date(y,m,d).getDay();if(lite&&!it&&D!=T0())continue;c++;
+h+='<article class="ag-d'+(D==T0()?" td":"")+(offD(D)?" of":"")+'"><div class="ag-h" style="background:'+WC[w]+'"><b>'+d+'</b><span>'+DF[w].replace("วัน","")+'</span></div><div class="ag-b">'+(it||'<p class="none">ไม่มีรายการ</p>')+(ADMIN?'<button class="add" data-act="addx" data-date="'+D+'">+ เพิ่มในวันนี้</button>':"")+'</div></article>'}
+if(!c)h='<p class="hint">เดือนนี้ยังไม่มีคลาส</p>';
+return h+(!ADMIN?'<p><button data-act="sall">'+(showAll?"แสดงเฉพาะวันที่มีรายการ":"แสดงทุกวัน")+'</button></p>':"")}
+// LC = รายการคลาสที่ผ่านตัวกรองนักเรียน (calSid)
+const LC=()=>calSid?L.filter(o=>o.sid==calSid):L;
+function stSel(){const a=S.students.filter(s=>!s.x||L.some(o=>o.sid==s.id));if(calSid&&!a.some(s=>s.id==calSid))calSid="";
+return '<select data-t="csid" aria-label="กรองตามนักเรียน"><option value="">👥 ทุกคน</option>'+a.map(s=>'<option value="'+s.id+'"'+(s.id==calSid?" selected":"")+'>'+esc(s.name)+'</option>').join("")+'</select>'}
+function calTab(){const v=curView();
+return '<div class="ctl"><div class="seg">'+[["month","▦ เดือน"],["agenda","☰ กำหนดการ"]].map(([k,t])=>'<button data-act="view" data-v="'+k+'"'+(v==k?' class="on"':"")+'>'+t+'</button>').join("")+'</div>'+stSel()+'</div>'+
+(v=="agenda"?agenda():narrow()?monthCompact():monthFull())+
+(ADMIN&&delKeys().length?'<p><button data-act="trash">↩ กู้คืนคลาสที่ลบ ('+delKeys().length+')</button></p>':"")+
+'<p class="hint">'+(ADMIN?"แตะที่ชื่อเพื่อบันทึก: สอนแล้ว / เลื่อน-ยกเลิก / วันชดเชย / ลบคลาส · แตะ + เพื่อเพิ่มคลาสพิเศษ กิจกรรม วันหยุดราชการ หรือวันหยุดพิเศษของครู":"โหมดดูอย่างเดียว · แตะชื่อเพื่อดูรายละเอียด · แอดมินกดปุ่ม แอดมิน ด้านบนเพื่อแก้ไข")+'</p>'}
+// gcDlg = ป๊อปอัปรายละเอียดกิจกรรม Google Calendar | loadCal = ดึงปฏิทิน (เฉพาะแอดมิน)
+function gcDlg(i){const e=CAL[i];if(!e)return;dlg('<h3>📆 '+esc(e.t)+'</h3><p>'+fmtD(e.d)+(e.e?" – "+fmtD(e.e):"")+" · "+(e.s?e.s+(e.n?"–"+e.n:""):"ทั้งวัน")+'</p>'+(e.l?'<p>📍 '+esc(e.l)+'</p>':"")+(e.x?'<p class="hint">'+esc(e.x).replace(/\n/g,"<br>")+'</p>':"")+'<p class="hint">จาก Google Calendar</p>',null)}
+function loadCal(){if(!ADMIN)return;try{const c=localStorage.getItem("cal_v1");if(c){CAL=JSON.parse(c);render()}}catch(e){}
+google.script.run.withSuccessHandler(v=>{try{CAL=JSON.parse(v);calErr=false;try{localStorage.setItem("cal_v1",v)}catch(e){}}catch(e){}render()}).withFailureHandler(()=>{calErr=true;render()}).getCal()}
+// ===== 9) ส่วนประกอบหน้าจอ: todayBar แถบ "วันนี้" | hero แบนเนอร์ | pick เลือกเดือน | prefs ตั้งค่าการแสดงผล | bar แถบเลื่อนเดือน | tabs แท็บเมนู =====
+function todayBar(){const D=T0(),o=sessions(now.getFullYear(),now.getMonth()).filter(x=>x.date==D&&!(x.t!="m"&&x.v.st=="moved")),off=offD(D);
+const t=off?"🌴 วันนี้ครูหยุด":!o.length?"วันนี้ไม่มีคลาสสอน":"วันนี้มี <b>"+o.length+"</b> คลาส · "+o.map(x=>esc(nm(x.sid))+" "+x.s).join(" · ");
+return '<div class="today"><span class="pill">'+DF[now.getDay()]+' '+now.getDate()+' '+MS[now.getMonth()]+'</span><span>'+t+'</span></div>'}
+function hero(){return '<section class="hero"><div class="hero-top"><div><h1>📚 Class Schedule Management System</h1><p>ตารางสอนพิเศษ · ดูตารางเรียน สรุปการเรียน และนัดชดเชย</p></div><div class="hero-b"><button data-act="prefs" aria-label="ปรับการแสดงผล">Aa</button><button data-act="adm">'+(ADMIN?"🔓 ออก":"🔒 แอดมิน")+'</button></div></div></section>'}
+function pick(){dlg('<h3>เลือกเดือน</h3><label>เดือน <select name="m">'+MN.map((n,i)=>'<option value="'+i+'"'+(i==ym[1]?" selected":"")+'>'+n+'</option>').join("")+'</select></label><label>ปี (พ.ศ.) <input type="number" inputmode="numeric" name="y" value="'+(ym[0]+543)+'"></label>',f=>{ym[1]=+f.m.value;const y=+f.y.value;if(y>2400)ym[0]=y-543;else if(y>1900)ym[0]=y;render()},"ไปที่เดือนนี้")}
+function prefs(){dlg('<h3>ปรับการแสดงผล</h3><div class="ops"><b>ขนาดตัวอักษร</b><br>'+[[90,"เล็ก"],[100,"ปกติ"],[115,"ใหญ่"],[130,"ใหญ่มาก"]].map(([v,t])=>'<label><input type="radio" name="fs" value="'+v+'"'+(fs==v?" checked":"")+'> '+t+'</label>').join("")+'</div>',f=>{fs=+f.fs.value;prefSave();prefApply();render()},"ใช้ค่านี้")}
+function bar(){const[y,m]=ym;return '<div class="bar"><div class="mn"><button data-act="nav" data-v="-1" aria-label="เดือนก่อนหน้า">‹</button><button class="ttl" data-act="pick">'+MN[m]+" "+(y+543)+' ▾</button><button data-act="nav" data-v="1" aria-label="เดือนถัดไป">›</button></div><button class="gh" data-act="today">วันนี้</button></div>'}
+function tabs(){return '<nav class="tabs">'+[["cal","📅","ปฏิทิน"],["grid","🗓️","สัปดาห์"],["sum","⭐","สรุป"],["board","💬","บอร์ด"],["gcal","📆","Google"],["set","⚙️","ตั้งค่า"]].filter(x=>(x[0]!="set"&&x[0]!="gcal")||ADMIN).map(([v,i,t])=>'<button data-act="tab" data-v="'+v+'"'+(tab==v?' class="on"':"")+'><i>'+i+'</i><span>'+t+'</span>'+(v=="board"&&ADMIN&&MSG.some(m=>!m.reply)?'<b class="bdg">'+MSG.filter(m=>!m.reply).length+'</b>':"")+'</button>').join("")+'</nav>'}
+// ===== 10) แท็บ "สรุป": sumAll ตารางภาพรวมทุกคน | one การ์ดรายคนแนวนอน | sum ตัวสลับโหมด =====
+function sumAll(R,solo){let T=[0,0,0,0,0],h=(solo?"":'<h3>สรุปเดือน'+MN[ym[1]]+" "+(ym[0]+543)+'</h3>')+'<div class="wrap"><table class="rs"><tr><th>นักเรียน<th>ตามตาราง<th>สอนแล้ว<th>เลื่อน<th>รอชดเชย<th>ชม.<th>วันที่เรียน</tr>';
+R.forEach(r=>{T[0]+=r.plan;T[1]+=r.done;T[2]+=r.moved;T[3]+=r.pend;T[4]+=r.h;
+h+='<tr><td><b><i class="sw" style="background:'+sc(r.n.id)+'"></i>'+esc(r.n.name)+'</b><br><small>'+esc(r.n.course)+'</small><td data-l="ตามตาราง">'+r.plan+'<td data-l="สอนแล้ว">'+r.done+'<td data-l="เลื่อน">'+r.moved+'<td data-l="รอชดเชย">'+r.pend+'<td data-l="ชั่วโมง">'+(+r.h.toFixed(1))+'<td data-l="วันที่เรียน">'+
+r.dates.map(([D,c])=>'<span class="chip '+c+'" style="background:'+sc(r.n.id)+'">'+(c=="done"?"✓ ":c=="mk"?"↻ ":"")+(+D.slice(8))+" "+TH[dw(D)]+'</span>').join(" ")+'</tr>'});
+return h+(solo?"":'<tr class="tot"><td>รวม<td data-l="ตามตาราง">'+T[0]+'<td data-l="สอนแล้ว">'+T[1]+'<td data-l="เลื่อน">'+T[2]+'<td data-l="รอชดเชย">'+T[3]+'<td data-l="ชั่วโมง">'+(+T[4].toFixed(1))+'<td class="tz"></tr>')+'</table></div>'+(solo?"":'<p class="hint">✓ = สอนแล้ว · ขีดฆ่า = เลื่อน/ยกเลิก · ↻ = นัดชดเชย · แต่ละคนมีสีของตัวเอง</p>')}
+function one(r){const c=sc(r.n.id),msg=r.pend>0?"มีคลาสที่เลื่อน/ยกเลิก "+r.pend+" ครั้ง รอนัดชดเชย":r.left>0?"เรียนแล้ว "+r.done+" ครั้ง เหลืออีก "+r.left+" ครั้งในเดือนนี้":(r.plan||r.done)?"เรียนครบตามตารางเดือนนี้ ✓":"ยังไม่มีคลาสในเดือนนี้",
+pct=r.plan?Math.min(100,Math.round(r.done/r.plan*100)):(r.done?100:0),rows=L.filter(o=>o.sid==r.n.id),
+nx=rows.find(o=>o.date>=T0()&&["done","moved","mk"].indexOf(cls(o))<0),
+tile=(ic,n,l,k)=>'<div class="sx-t '+k+'"><i>'+ic+'</i><b>'+n+'</b><span>'+l+'</span></div>',
+card=o=>{const w=wdOf(o.date),k=cls(o)+grey(o),st=o.v.st,
+lb=o==nx?"ถัดไป":o.t=="m"?(o.v.mdone?"ชดเชยแล้ว ✓":"นัดชดเชย"):st=="done"?"สอนแล้ว ✓":st=="shift"?"เปลี่ยนเวลา":st=="moved"?"เลื่อน/ยกเลิก":"ตามตาราง",
+sub=(st=="moved"&&o.v.mk?"→ "+(+o.v.mk.slice(8))+" "+MS[+o.v.mk.slice(5,7)-1]:o.os?"เดิม "+o.os:"")+(o.v.nt?(" 📝"):"");
+return '<button class="sx-r '+k+(o==nx?" nx":"")+'" data-act="chip" data-k="'+o.k+'" title="'+esc(fmtD(o.date)+(o.v.nt?" · "+o.v.nt:""))+'"><span class="sx-d" style="background:'+WC[w]+'"><b>'+(+o.date.slice(8))+'</b><small>'+TH[w]+'</small></span><span class="sx-tm">'+o.s+'–'+o.e+'</span><em>'+lb+'</em><small class="sub">'+sub+'</small></button>'};
+return '<div class="sx" style="--c:'+c+'"><aside class="sx-side"><div class="sx-id"><small>สรุปการเรียน · '+MN[ym[1]]+' '+(ym[0]+543)+'</small><h2>'+esc(r.n.name)+'</h2>'+(r.n.course?'<span class="sx-c">'+esc(r.n.course)+'</span>':"")+'</div>'+
+'<div class="sx-ring" style="--p:'+pct+'" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div><b>'+r.done+'/'+r.plan+'</b><span>ครั้ง · '+pct+'%</span></div></div>'+
+'<div class="sx-hrs"><b>'+(+r.h.toFixed(1))+'</b><span>ชั่วโมง</span></div></aside>'+
+'<section class="sx-main"><p class="sx-msg">'+msg+'</p><div class="sx-ts">'+tile("📋",r.plan,"ตามตาราง","k1")+tile("✅",r.done,"สอนแล้ว","k2")+tile("↷",r.moved,"เลื่อน/ยกเลิก","k3")+tile("↻",r.pend,"รอชดเชย","k4")+'</div>'+
+'<h4>📅 วันที่เรียน</h4>'+(rows.length?'<div class="sx-g">'+rows.map(card).join("")+'</div>':'<p class="hint">ยังไม่มีคลาสในเดือนนี้</p>')+'</section></div>'}
+function sum(){const R=stats();if(!R.length)return'<p class="hint">ยังไม่มีข้อมูลนักเรียน แอดมินเพิ่มนักเรียนและตารางได้ที่แท็บ ⚙️ ตั้งค่า</p>';
+if(!R.some(r=>r.n.id==sumSid))sumSid=R[0].n.id;
+const tg='<div class="sx-bar"><div class="nav">'+[["all","👥 ภาพรวมทุกคน"],["one","🧒 รายคน"]].map(([v,t])=>'<button data-act="smode" data-v="'+v+'"'+(sumMode==v?' class="on"':"")+'>'+t+'</button>').join("")+'</div>'+(sumMode=="one"?'<div class="sx-pick">'+R.map(r=>'<button data-act="sidp" data-v="'+r.n.id+'"'+(r.n.id==sumSid?' class="on"':"")+'><i style="background:'+sc(r.n.id)+'"></i>'+esc(r.n.name)+'</button>').join("")+'</div>':"")+'</div>';
+return tg+(sumMode=="one"?one(R.find(r=>r.n.id==sumSid)):sumAll(R))}
+// ===== 11) แท็บ "สัปดาห์" (ตารางแบบ Excel): DEF_ROWS = แถวเวลาเริ่มต้น, gRows = แถวของเดือนนี้, paint = ระบายด้วยพู่กัน, bulk = ลง/ล้างทั้งคอลัมน์ =====
+const DEF_ROWS=[["08:00","09:00"],["09:00","10:00"],["10:00","11:00"],["11:00","12:00"],["13:00","14:00"],["17:30","18:30"],["18:30","19:30"],["19:00","20:00"]],GD=[6,0,1,2,3,4,5];
+function gRows(key){const R=(S.rows||DEF_ROWS).map(r=>r.slice());slotsOf(key).forEach(x=>{if(!R.some(r=>r[0]==x.s&&r[1]==x.e))R.push([x.s,x.e])});return R.sort((a,b)=>a[0]+a[1]<b[0]+b[1]?-1:1)}
+const hm=t=>t.replace(/^0/,"");
+function rmCell(o,d,s,e){for(let i=o.length-1;i>=0;i--)if(o[i].d==d&&o[i].s==s&&o[i].e==e)o.splice(i,1)}
+function paint(o,d,s,e){const cur=o.filter(x=>x.d==d&&x.s==s&&x.e==e);
+if(brush=="clr"){rmCell(o,d,s,e);return}
+if(brush=="blk"){const was=cur.length&&cur.every(x=>x.b);rmCell(o,d,s,e);if(!was)o.push({id:uid(),d,sid:"",s,e,b:1});return}
+const only=cur.length==1&&!cur[0].b&&cur[0].sid==brush;rmCell(o,d,s,e);if(!only)o.push({id:uid(),d,sid:brush,s,e})}
+function bulk(cells){if(brush!="blk"&&brush!="clr"){toast("ใช้พู่กัน งด หรือ ลบ กับทั้งแถว/คอลัมน์");return}
+const o=own(),isB=c=>o.some(x=>x.d==c[0]&&x.s==c[1]&&x.e==c[2]&&x.b),all=cells.every(isB);
+cells.forEach(c=>{rmCell(o,c[0],c[1],c[2]);if(brush=="blk"&&!all)o.push({id:uid(),d:c[0],sid:"",s:c[1],e:c[2],b:1})});save()}
+// grid = วาดตารางสัปดาห์ (ปุ่ม + เพิ่มแถว / − ลบแถว) | editRow = แก้เวลาของแถว
+function grid(){const key=mk_(),R=gRows(key),sl=slotsOf(key),act=S.students.filter(s=>!s.x);
+if(brush&&brush!="blk"&&brush!="clr"&&!act.some(s=>s.id==brush))brush="";
+if(ADMIN&&!brush)brush=act.length?act[0].id:"blk";
+let h='<h3>ตารางสอนประจำสัปดาห์ เดือน'+MN[ym[1]]+" "+(ym[0]+543)+'</h3>';
+if(ADMIN){h+='<div class="brush">'+act.map(s=>[s.id,esc(s.name),sc(s.id)]).concat([["blk","งด","#d9d6e0"],["clr","ลบ","#fff"]]).map(b=>'<button data-act="brush" data-v="'+b[0]+'" style="background:'+b[2]+'"'+(brush==b[0]?' class="on"':"")+'>'+(b[0]=="blk"?"🚫 ":b[0]=="clr"?"🧽 ":"")+b[1]+'</button>').join("")+'</div><p class="hint">เลือกพู่กันด้านบน แล้วแตะช่องในตาราง (แตะซ้ำเพื่อเอาออก) · แตะหัวคอลัมน์ (วัน) เพื่อใช้ งด หรือ ลบ ทั้งวัน · แตะเวลาเพื่อแก้เวลา · กด − ลบแถว · กด + เพิ่มแถว</p><p class="hint">'+('ตารางนี้มีผลเฉพาะเดือน'+MN[ym[1]]+' เดือนอื่นไม่เปลี่ยน · '+(slotsOf(key).length?"":"เดือนนี้ยังว่าง · ")+'<button data-act="cpy">คัดลอกจากเดือนก่อนหน้า</button>')+'</p>'}
+h+='<div class="wrap"><table class="gt"><tr><th class="tc">เวลา</th>'+GD.map(d=>'<th style="background:'+WC[d]+'"'+(ADMIN?' data-act="gcol" data-d="'+d+'"':"")+'>'+TH[d]+'</th>').join("")+(ADMIN?'<th class="gx"></th>':"")+'</tr>'+
+R.map(r=>'<tr><th class="tc"'+(ADMIN?' data-act="gtime" data-s="'+r[0]+'" data-e="'+r[1]+'" title="แตะเพื่อแก้เวลา"':"")+'>'+hm(r[0])+'<br>'+hm(r[1])+'</th>'+GD.map(d=>{const c=sl.filter(x=>x.d==d&&x.s==r[0]&&x.e==r[1]),b=c.some(x=>x.b),st=c.filter(x=>!x.b);
+return '<td class="gc'+(b?" blk":"")+'"'+(ADMIN?' data-act="gcell" data-d="'+d+'" data-s="'+r[0]+'" data-e="'+r[1]+'"':"")+(!b&&st.length?' style="background:'+sc(st[0].sid)+'"':"")+'>'+(b?"งด":st.map(x=>esc(nm(x.sid))).join("<br>"))+'</td>'}).join("")+(ADMIN?'<td class="gx"><button class="rm" data-act="grdel" data-s="'+r[0]+'" data-e="'+r[1]+'" aria-label="ลบแถวนี้">−</button></td>':"")+'</tr>').join("")+(ADMIN?'<tr><th class="tc"><button class="rb" data-act="gadd" aria-label="เพิ่มแถวเวลา">+</button></th><td class="gn" colspan="8">เพิ่มแถวเวลา</td></tr>':"")+'</table></div>';
+return h+'<p class="hint">สีของช่อง = นักเรียน · ลายเทา = งด (ครูไม่สะดวก) · ตารางนี้ใช้สร้างคลาสในปฏิทินให้อัตโนมัติทุกสัปดาห์</p>'}
+function nextRow(R){const e=R.length?R[R.length-1][1]:"08:00",h=+e.slice(0,2);return h>=23?null:[e,pad(h+1)+e.slice(2)]}
+function editRow(a0,b0){dlg('<h3>แก้ไขเวลา</h3><label>เริ่ม <input inputmode="numeric" maxlength="5" name="a" value="'+a0+'"></label><label>สิ้นสุด <input inputmode="numeric" maxlength="5" name="b" value="'+b0+'"></label>',f=>{const a=tm(f.a.value,a0),b=tm(f.b.value,b0);if(a==a0&&b==b0)return;
+S.rows=gRows(mk_()).map(r=>r[0]==a0&&r[1]==b0?[a,b]:r).filter((r,i,A)=>A.findIndex(q=>q[0]==r[0]&&q[1]==r[1])==i);own().forEach(x=>{if(x.s==a0&&x.e==b0){x.s=a;x.e=b}});done()},"บันทึก")}
+// ===== 12) รายงานอัตโนมัติลง Google Sheet: buildReport สร้างข้อมูลสรุป, sendRep ส่งไป Apps Script (schedRep หน่วง 3 วินาทีหลังบันทึก) =====
+const REPORT_URL="https://docs.google.com/spreadsheets/d/1Wp1aJaf6x_WjGgtQuoq9dyugsjJ8phJmsiq3tenCVOU/edit";
+/* ---------- รายงานลง Google Sheet (สร้างจากข้อมูลเดียวกับหน้าสรุป) ---------- */
+function origDate(ok){const m=/^(\d{4}-\d{2}-\d{2})\|/.exec(ok);if(m)return m[1];const e=S.extra.find(x=>"x"+x.id==ok);return e?e.date:""}
+function schTxt(key,id){return slotsOf(key).filter(x=>x.sid==id&&!x.b).sort((a,b)=>a.d-b.d||(a.s<b.s?-1:1)).map(x=>DF[x.d]+" "+x.s+"–"+x.e).join("; ")}
+function buildReport(){const cur=now.getFullYear()+"-"+pad(now.getMonth()+1),keys=new Set(),mon=[],log=[],r2=x=>+x.toFixed(2);
+Object.keys(S.sched).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k)&&(S.sched[k]||[]).some(x=>!x.b))keys.add(k)});
+(S.extra||[]).forEach(x=>keys.add(String(x.date).slice(0,7)));
+Object.keys(S.ses||{}).forEach(k=>{const v=S.ses[k]||{};if(v.mk)keys.add(v.mk.slice(0,7));const m=/^(\d{4}-\d{2})-\d{2}\|/.exec(k);if(m)keys.add(m[1])});
+[...keys].sort().forEach(key=>{const y=+key.slice(0,4),m=+key.slice(5)-1,ml=MN[m]+" "+(y+543),Lm=sessions(y,m),R={},lg=[];
+S.students.forEach(s=>R[s.id]={sid:s.id,name:s.name,course:s.course||"",plan:0,done:0,h:0,moved:0,pend:0,mkd:0,dd:[],md:[],has:0});
+Lm.forEach(o=>{const r=R[o.sid];if(!r)return;r.has=1;const D=+o.date.slice(8),len=hrs(o.s,o.e);let state,hh=0,note=o.v.nt||"",mkd="";
+if(o.t=="m"){if(o.v.mdone){r.done++;r.mkd++;r.h+=len;hh=len;r.dd.push(D+" (ชดเชย)");state="สอนชดเชยแล้ว"}else state="นัดชดเชย (ยังไม่สอน)";
+const od=origDate(o.ok);note=("ชดเชยของวันที่ "+(od?fmtD(od):"")+(o.os?" (เวลาเดิม "+o.os+"–"+o.oe+")":"")+(note?" · "+note:"")).trim()}
+else{r.plan++;const st=o.v.st||"plan";
+if(st=="done"){r.done++;r.h+=len;hh=len;r.dd.push(D);state="สอนแล้ว"}
+else if(st=="moved"){r.moved++;r.md.push(D);if(!(o.v.mk&&o.v.mdone))r.pend++;state="เลื่อน/ยกเลิก";mkd=o.v.mk||""}
+else state=st=="shift"?"เปลี่ยนเวลา":"ตามตาราง"}
+if(o.os)note=("เปลี่ยนเวลาจาก "+o.os+"–"+o.oe+(note?" · "+note:"")).trim()
+lg.push([ml,o.date,DF[wdOf(o.date)],r.name,r.course,o.s,o.e,r2(len),r2(hh),o.t=="m"?"ชดเชย":o.t=="x"?"คลาสพิเศษ":"ตามตาราง",state,mkd,note])});
+const rows=Object.values(R).filter(r=>r.has);
+if(!(key<=cur||rows.some(r=>r.done||r.moved)))return;
+rows.forEach(r=>mon.push({k:key,ml,sid:r.sid,name:r.name,course:r.course,plan:r.plan,done:r.done,h:r2(r.h),moved:r.moved,pend:r.pend,mkd:r.mkd,dd:r.dd.join(", "),md:r.md.join(", "),sch:schTxt(key,r.sid)}));
+lg.forEach(x=>log.push(x))});
+return{gen:new Date().toISOString(),students:S.students.map(s=>({id:s.id,name:s.name,course:s.course||"",x:s.x?1:0})),mon,log}}
+let repT;
+function sendRep(manual){clearTimeout(repT);if(!ADMIN)return;let r;try{r=JSON.stringify(buildReport())}catch(e){if(manual)toast("สร้างรายงานไม่สำเร็จ");return}
+if(manual)toast("กำลังอัปเดตรายงาน…");
+google.script.run.withSuccessHandler(()=>toast("อัปเดตรายงานใน Google Sheet แล้ว ✓")).withFailureHandler(e=>{const bad=String(e&&e.message||e).includes("PIN");toast(bad?"รหัสแอดมินไม่ถูกต้อง":"อัปเดตรายงานไม่สำเร็จ")}).saveReport(PIN,r)}
+const schedRep=()=>{clearTimeout(repT);repT=setTimeout(()=>sendRep(false),3000)};
+// ===== 13) แท็บ "ตั้งค่า" (แอดมิน): จัดการนักเรียน ตารางประจำ กิจกรรม =====
+function set(){const key=mk_(),so=x=>S.students.filter(s=>!s.x||s.id==x).map(s=>'<option value="'+s.id+'"'+(s.id==x?" selected":"")+'>'+esc(s.name)+'</option>').join("");
+return '<h3>นักเรียน</h3>'+(S.students.some(s=>!s.x)?"":'<p class="hint">ยังไม่มีนักเรียน กด "+ เพิ่มนักเรียน" ก่อน แล้วค่อยเพิ่มช่วงเวลาเรียนในตารางด้านล่าง</p>')+'<div class="wrap"><table class="fl">'+S.students.map((s,i)=>s.x?"":'<tr><td><input data-t="st" data-i="'+i+'" data-f="name" value="'+esc(s.name)+'"><td><input data-t="st" data-i="'+i+'" data-f="course" placeholder="คอร์ส" value="'+esc(s.course)+'"><td><button data-act="delst" data-i="'+i+'">ลบ</button></tr>').join("")+
+'</table></div><p><button data-act="addst">+ เพิ่มนักเรียน</button></p><h3>ตารางประจำสัปดาห์ของเดือน'+MN[ym[1]]+" "+(ym[0]+543)+'</h3><p class="hint">'+('ตารางนี้มีผลเฉพาะเดือนนี้ เดือนอื่นไม่เปลี่ยน <button data-act="cpy">คัดลอกจากเดือนก่อนหน้า</button> <button data-act="inh">ล้างตารางเดือนนี้</button>')+'</p><div class="wrap"><table class="fl">'+
+slotsOf(key).map((x,i)=>x.b?"":'<tr><td><select data-t="sl" data-i="'+i+'" data-f="sid">'+so(x.sid)+'</select><td><select data-t="sl" data-i="'+i+'" data-f="d">'+DF.map((t,j)=>'<option value="'+j+'"'+(j==x.d?" selected":"")+'>'+t+'</option>').join("")+
+'</select><td><input inputmode="numeric" maxlength="5" placeholder="HH:MM" data-t="sl" data-i="'+i+'" data-f="s" value="'+x.s+'"><td><input inputmode="numeric" maxlength="5" placeholder="HH:MM" data-t="sl" data-i="'+i+'" data-f="e" value="'+x.e+'"><td><button data-act="delsl" data-i="'+i+'">ลบ</button></tr>').join("")+
+'</table></div><p><button data-act="addsl">+ เพิ่มช่วงเวลา</button></p><h3>📊 รายงานใน Google Sheet</h3><p class="hint">ระบบอัปเดตรายงานให้อัตโนมัติทุกครั้งที่บันทึกข้อมูล (หลังหยุดแก้ไข ~3 วินาที) แยกเป็น 3 แท็บ: สรุปรายเดือน · สรุปรายคน · รายละเอียดคลาส</p><p><button data-act="rpt">🔄 อัปเดตรายงานตอนนี้</button> <a class="gl" href="'+REPORT_URL+'" target="_blank" rel="noopener">เปิด Google Sheet ↗</a></p><p class="hint">ข้อมูลบันทึกอัตโนมัติ · รหัสแอดมินเปลี่ยนได้ในไฟล์ Code.gs</p>'}
+// ===== 14) render = วาดหน้าจอใหม่ทั้งหมด (เรียกทุกครั้งที่ข้อมูลหรือแท็บเปลี่ยน) =====
+function render(){if(!loaded){app.innerHTML=hero()+'<div class="ld">⏳ กำลังโหลดตาราง…</div>';return}if((tab=="set"||tab=="gcal")&&!ADMIN)tab="cal";const[y,m]=ym;L=sessions(y,m);
+app.innerHTML=hero()+(saveErr?'<div class="today err">⚠️ ยังไม่ได้บันทึกลง Google Sheet: '+esc(saveErr)+' (ข้อมูลที่เพิ่ม/แก้ไขล่าสุดยังไม่ถูกเก็บ) <button data-act="reload">โหลดข้อมูลใหม่</button></div>':"")+todayBar()+tabs()+bar()+'<main>'+(tab=="cal"?calTab():tab=="grid"?grid():tab=="sum"?sum():tab=="gcal"?gcTab():tab=="board"?board():set())+'</main>'}
+// ===== 15) หน้าต่างป๊อปอัป: dlg(html, ฟังก์ชันตอนกดบันทึก, ชื่อปุ่ม) | done = บันทึก+วาดใหม่ | DB/hookDel/delCls = ปุ่มและตรรกะลบคลาส =====
+function dlg(html,ok,lb){const d=$("#dlg");d.innerHTML='<form method="dialog">'+html+'<div class="r"><button type="button" data-close="1">ปิด</button>'+(ok?'<button value="ok" class="p">'+(lb||"บันทึก")+'</button>':"")+'</div></form>';
+d.querySelector("[data-close]").onclick=()=>d.close();
+d.onclose=()=>{if(ok&&d.returnValue=="ok")ok(d.querySelector("form"));d.returnValue=""};d.showModal()}
+const done=()=>{save();render()};
+const DB=t=>'<button type="button" class="dng" data-del="1">🗑️ '+t+'</button>';
+function hookDel(o){const b=$("#dlg [data-del]");if(!b)return;b.onclick=()=>{
+const m=o.t=="m"?"ลบนัดชดเชยนี้? (คลาสเดิมจะกลับเป็น เลื่อน/ยกเลิก รอชดเชย)":"ลบคลาสของ "+nm(o.sid)+" วันที่ "+fmtD(o.date)+" "+o.s+"–"+o.e+"?\nชั่วโมงและจำนวนครั้งจะถูกหักออกจากสรุป";
+if(!confirm(m))return;$("#dlg").close();delCls(o)}}
+function delCls(o){if(o.t=="m"){const v=S.ses[o.ok];if(v){v.mk="";v.mdone=false;delete v.ms;delete v.me}}
+else if(o.t=="x"){S.extra=S.extra.filter(x=>x.id!=o.id);delete S.ses[o.k]}
+else S.ses[o.k]={st:"del",sid:o.sid,s:o.os||o.s,e:o.oe||o.e,date:o.date};
+done()}
+const delKeys=()=>Object.keys(S.ses).filter(k=>S.ses[k].st=="del"&&(S.ses[k].date||"").startsWith(mk_())).sort((a,b)=>S.ses[a].date+S.ses[a].s<S.ses[b].date+S.ses[b].s?-1:1);
+function trash(){const a=delKeys();if(!a.length){toast("ไม่มีคลาสที่ลบในเดือนนี้");return}
+dlg('<h3>กู้คืนคลาสที่ลบ</h3>'+a.map(k=>{const v=S.ses[k];return '<label><input type="checkbox" name="r" value="'+esc(k)+'"> '+fmtD(v.date)+' · '+v.s+'–'+v.e+' · '+esc(nm(v.sid))+'</label>'}).join(""),f=>{f.querySelectorAll('input[name=r]:checked').forEach(c=>delete S.ses[c.value]);done()},"กู้คืน")}
+// ===== 16) edit = หน้าต่างแก้ไขคลาส =====
+// ผู้ใช้ทั่วไป: ดูอย่างเดียว | แอดมิน: เลือก ตามตาราง/เปลี่ยนเวลา/สอนแล้ว/เลื่อน-ยกเลิก
+// เมื่อเลือก "เลื่อน/ยกเลิก" จะมีส่วนวันชดเชย + เวลาชดเชย (ใช้เวลาเดิม/เปลี่ยนเวลา) — ซ่อน/แสดงด้วย CSS ตาม data-st และ data-mt
+function edit(k){const o=L.find(x=>x.k==k);if(!o)return;const hd='<h3>'+esc(nm(o.sid))+'</h3><p>'+fmtD(o.date)+" · "+o.s+"–"+o.e+'</p>';
+if(!ADMIN){const T={plan:"ตามตาราง",shift:"เปลี่ยนเวลา",done:"สอนแล้ว ✓",moved:"เลื่อน/ยกเลิก"};dlg(hd+'<p>'+(o.t=="m"?"นัดชดเชย"+(o.v.mdone?" (สอนแล้ว ✓)":""):T[o.v.st||"plan"]+(o.v.st=="moved"&&o.v.mk?" · ชดเชย "+o.v.mk+(o.v.ms?" เวลา "+o.v.ms+"–"+o.v.me:""):""))+(o.os?"<br>เวลาเดิม "+o.os+"–"+o.oe:"")+(o.v.nt?"<br>📝 "+esc(o.v.nt):"")+'</p>',null);return}
+if(o.t=="m"){dlg(hd+'<label><input type="checkbox" name="md"'+(o.v.mdone?" checked":"")+'> สอนชดเชยแล้ว</label><div class="r2"><label>เวลาเริ่ม <input inputmode="numeric" maxlength="5" name="ms" value="'+o.s+'"></label><label>สิ้นสุด <input inputmode="numeric" maxlength="5" name="me" value="'+o.e+'"></label></div><p class="hint">เวลาเดิมของคลาส '+o.v.s+'–'+o.v.e+'</p><label>หมายเหตุ <input name="nt" value="'+esc(o.v.nt||"")+'"></label>'+DB("ลบนัดชดเชยนี้"),f=>{const v=S.ses[o.ok],ms=tm(f.ms.value,o.s),me=tm(f.me.value,o.e);v.mdone=f.md.checked;v.nt=f.nt.value;if(ms!=v.s||me!=v.e){v.ms=ms;v.me=me}else{delete v.ms;delete v.me}done()});hookDel(o);return}
+dlg(hd+'<div data-ed data-st="'+(o.v.st||"plan")+'" data-mt="'+(o.v.ms?"chg":"same")+'"><div class="ops">'+[["plan","ตามตาราง"],["shift","เปลี่ยนเวลา"],["done","สอนแล้ว"],["moved","เลื่อน/ยกเลิก"]].map(([v,t])=>'<label><input type="radio" name="st" value="'+v+'"'+((o.v.st||"plan")==v?" checked":"")+'> '+t+'</label>').join("")+
+'</div><div class="e-time"><div class="r2"><label>เวลาเริ่ม <input inputmode="numeric" maxlength="5" name="ns" value="'+o.s+'"></label><label>สิ้นสุด <input inputmode="numeric" maxlength="5" name="ne" value="'+o.e+'"></label></div>'+(o.os?'<p class="hint">เวลาเดิมตามตาราง '+o.os+'–'+o.oe+'</p>':'<p class="hint">เปลี่ยนเวลาเฉพาะวันนี้ แก้ช่องเวลาด้านบนได้เลย</p>')+'</div><div class="e-mk"><label>วันชดเชย <input type="date" name="mk" value="'+(o.v.mk||"")+'"></label><div class="ops"><b>เวลาชดเชย</b><br><label><input type="radio" name="mt" value="same"'+(o.v.ms?"":" checked")+'> ใช้เวลาเดิม ('+(o.os||o.s)+'–'+(o.oe||o.e)+')</label><label><input type="radio" name="mt" value="chg"'+(o.v.ms?" checked":"")+'> เปลี่ยนเวลา</label></div><div class="r2 e-mt"><label>เวลาเริ่ม <input inputmode="numeric" maxlength="5" name="ms" value="'+(o.v.ms||o.os||o.s)+'"></label><label>สิ้นสุด <input inputmode="numeric" maxlength="5" name="me" value="'+(o.v.me||o.oe||o.e)+'"></label></div></div><label>หมายเหตุ <input name="nt" placeholder="เช่น ขอเลื่อนเวลา นักเรียนมีสอบ" value="'+esc(o.v.nt||"")+'"></label>'+DB("ลบคลาสนี้")+'</div>',f=>{
+if(f.del&&f.del.checked){S.extra=S.extra.filter(x=>x.id!=o.id);delete S.ses[o.k]}
+else{const bs=o.os||o.s,be=o.oe||o.e,ns=tm(f.ns.value,o.s),ne=tm(f.ne.value,o.e),chg=ns!=bs||ne!=be;let s=f.st.value;if(s=="plan"&&chg)s="shift";if(s=="shift"&&!chg)s="plan";
+const mk=s=="moved"?f.mk.value:"",v={st:s,mk,nt:f.nt.value,sid:o.sid,s:bs,e:be,mdone:!!(mk&&o.v.mk==mk&&o.v.mdone)};if(s!="moved"&&chg){v.ns=ns;v.ne=ne}
+if(s=="moved"&&mk&&f.mt.value=="chg"){const ms=tm(f.ms.value,bs),me=tm(f.me.value,be);if(ms!=bs||me!=be){v.ms=ms;v.me=me}}
+S.ses[o.k]=v;if(s=="plan"&&!v.nt)delete S.ses[o.k]}done()});hookDel(o)}
+// addX = เพิ่มคลาสพิเศษในวันที่เลือก | editEv = แก้กิจกรรม/วันหยุด | adm = เข้า/ออกโหมดแอดมิน (ตรวจรหัสที่ฝั่งเซิร์ฟเวอร์)
+function addX(date){dlg('<h3>เพิ่มในวันที่ '+fmtD(date)+'</h3><div class="ops">'+[["c","คลาสเรียน"],["ev","กิจกรรม"],["hol","วันหยุดราชการ"],["off","วันหยุดพิเศษของครู"]].map(([v,t],i)=>'<label><input type="radio" name="k" value="'+v+'"'+(i?"":" checked")+'> '+t+'</label>').join("")+'</div><label>นักเรียน (คลาสเรียน) <select name="sid">'+S.students.filter(s=>!s.x).map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join("")+'</select></label><label>เริ่ม <input inputmode="numeric" maxlength="5" name="a" value="09:00"></label><label>สิ้นสุด <input inputmode="numeric" maxlength="5" name="b" value="10:00"></label><label>ชื่อกิจกรรม / วันหยุด <input name="tt" placeholder="เช่น ไปเที่ยวกับครอบครัว"></label><label>ถึงวันที่ (ถ้าหลายวัน) <input type="date" name="ed"></label>',
+f=>{const k=f.k.value;if(k=="c"){if(!f.sid.value)return;S.extra.push({id:uid(),date,sid:f.sid.value,s:tm(f.a.value,"09:00"),e:tm(f.b.value,"10:00")})}else S.ev.push({id:uid(),date,end:f.ed.value>date?f.ed.value:"",title:f.tt.value||(k=="off"?"วันหยุดของครู":k=="hol"?"วันหยุดราชการ":"กิจกรรม"),k});done()})}
+// addStu = หน้าต่างเพิ่มนักเรียนใหม่: กรอกชื่อ (บังคับ) + คอร์ส (ไม่บังคับ) แล้วกด "เพิ่ม"
+function addStu(){dlg('<h3>เพิ่มนักเรียน</h3><label>ชื่อนักเรียน <input name="nm" maxlength="40" autocomplete="off"></label><label>คอร์ส (ไม่บังคับ) <input name="cr" maxlength="40" placeholder="เช่น Sc M1" autocomplete="off"></label>',f=>{
+const n=f.nm.value.trim();if(!n){toast("กรุณาใส่ชื่อนักเรียน");return}
+S.students.push({id:uid(),name:n,course:f.cr.value.trim()});toast("เพิ่ม "+n+" แล้ว");done()},"เพิ่ม")}
+function editEv(id){const e=S.ev.find(x=>x.id==id);if(!e)return;dlg('<h3>แก้ไขรายการ</h3><label>ประเภท <select name="k">'+Object.keys(EV).map(k=>'<option value="'+k+'"'+(k==e.k?" selected":"")+'>'+EV[k][1]+'</option>').join("")+'</select></label><label>ชื่อ <input name="tt" value="'+esc(e.title)+'"></label><label>วันที่เริ่ม <input type="date" name="sd" value="'+e.date+'"></label><label>ถึงวันที่ <input type="date" name="ed" value="'+(e.end||"")+'"></label><label><input type="checkbox" name="del"> ลบรายการนี้</label>',f=>{if(f.del.checked)S.ev=S.ev.filter(x=>x.id!=id);else{e.title=f.tt.value||e.title;e.k=f.k.value;e.date=f.sd.value||e.date;e.end=f.ed.value>e.date?f.ed.value:""}done()})}
+function adm(){if(ADMIN){ADMIN=false;PIN="";render();return}dlg('<h3>เข้าสู่โหมดแอดมิน</h3><label>รหัสผ่าน <input type="password" name="pw" inputmode="numeric" autocomplete="off"></label>',f=>{const p=f.pw.value;google.script.run.withSuccessHandler(ok=>{if(ok){ADMIN=true;PIN=p;render();loadCal();loadMsgs()}else alert("รหัสไม่ถูกต้อง")}).withFailureHandler(()=>alert("ตรวจสอบรหัสไม่สำเร็จ")).checkPin(p)},"เข้าสู่ระบบ")}
+// ===== 17) ตัวรับการคลิกทั้งหมด: ปุ่มแต่ละปุ่มมี data-act บอกว่าทำอะไร แล้ว if/else ด้านล่างจัดการตามชื่อ =====
+app.onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;const d=b.dataset,a=d.act;if(!ADMIN&&!["tab","nav","chip","adm","smode","sidp","sall","view","selday","today","prefs","pick","gcd","msgsend","msgdel","msgref","reload"].includes(a))return;
+if(a=="tab"){tab=d.v;if(tab=="board")loadMsgs()}
+else if(a=="reload")return reloadData();
+else if(a=="annadd")return annEdit();
+else if(a=="anned")return annEdit(d.id);
+else if(a=="msgsend")return sendMsg();
+else if(a=="msgdel")return delMsg(d.id);
+else if(a=="msgrep")return repMsg(d.id);
+else if(a=="msgref")return loadMsgs(true);
+else if(a=="nav"){ym[1]+=+d.v;if(ym[1]<0){ym[1]=11;ym[0]--}if(ym[1]>11){ym[1]=0;ym[0]++}}
+else if(a=="chip")return edit(d.k);
+else if(a=="addx")return addX(d.date);
+else if(a=="smode")sumMode=d.v;
+else if(a=="sidp")sumSid=d.v;
+else if(a=="sall")showAll=!showAll;
+else if(a=="view"){view=d.v;prefSave()}
+else if(a=="selday")selDay=d.date;
+else if(a=="today"){ym=[now.getFullYear(),now.getMonth()];selDay=T0()}
+else if(a=="prefs")return prefs();
+else if(a=="pick")return pick();
+else if(a=="gcd")return gcDlg(+d.i);
+else if(a=="brush")brush=d.v;
+else if(a=="gcell"){if(!brush){toast("เลือกพู่กันก่อน");return}paint(own(),+d.d,d.s,d.e);save()}
+else if(a=="gcol")bulk(gRows(mk_()).map(r=>[+d.d,r[0],r[1]]));
+else if(a=="gtime")return editRow(d.s,d.e);
+else if(a=="gadd"){const R=gRows(mk_()),n=nextRow(R);if(!n){toast("เพิ่มต่อท้ายไม่ได้ ลองแตะเวลาเพื่อแก้ไขแถวสุดท้าย");return}S.rows=R;S.rows.push(n);save()}
+else if(a=="grdel"){const key=mk_(),hit=slotsOf(key).filter(x=>x.s==d.s&&x.e==d.e);if(hit.some(x=>!x.b)&&!confirm("ลบแถว "+d.s+"–"+d.e+" พร้อมคลาสในแถวนี้? (เฉพาะเดือนนี้)"))return;
+S.rows=gRows(key).filter(r=>!(r[0]==d.s&&r[1]==d.e));if(hit.length){const o=own();for(let i=o.length-1;i>=0;i--)if(o[i].s==d.s&&o[i].e==d.e)o.splice(i,1)}save()}
+else if(a=="trash")return trash();
+else if(a=="cpy"){const key=mk_(),ks=Object.keys(S.sched).filter(k=>k<key).sort();if(!ks.length){toast("ยังไม่มีตารางเดือนก่อนหน้าให้คัดลอก")}
+else if(slotsOf(key).length&&!confirm("แทนที่ตารางเดือนนี้ด้วยตารางของเดือน "+ks[ks.length-1]+"?")){}
+else{S.sched[key]=JSON.parse(JSON.stringify(S.sched[ks[ks.length-1]]));save()}}
+else if(a=="adm")return adm();
+else if(a=="evt")return editEv(d.id);
+else if(a=="addst")return addStu();
+else if(a=="delst"){if(!confirm("เอานักเรียนคนนี้ออกจากตารางเดือนนี้? (ตารางเดือนอื่นไม่เปลี่ยน)"))return;const q=S.students[d.i];q.x=1;const o=own();for(let i=o.length-1;i>=0;i--)if(o[i].sid==q.id)o.splice(i,1);save()}
+else if(a=="addsl"){const f=S.students.find(s=>!s.x);if(f){own().push({id:uid(),d:6,sid:f.id,s:"09:00",e:"10:00"});save()}else alert("กรุณาเพิ่มนักเรียนก่อน")}
+else if(a=="inh"){if(confirm("ล้างตารางประจำสัปดาห์ของเดือนนี้ทั้งหมด? (เดือนอื่นไม่เปลี่ยน)")){delete S.sched[mk_()];save()}}
+else if(a=="delsl"){own().splice(d.i,1);save()}
+else if(a=="rpt"){sendRep(true)}
+render();if(a=="today")setTimeout(()=>{const t=document.querySelector(".ag-d.td,.day.td");if(t)t.scrollIntoView({block:"center",behavior:"smooth"})},30)};
+// ตัวรับการเปลี่ยนค่าของ select/checkbox/ช่องกรอก (เช่น เลือกเดือน, แก้ชื่อนักเรียน)
+app.onchange=e=>{const t=e.target,d=t.dataset;if(!ADMIN&&d.t!="ym"&&d.t!="sid"&&d.t!="gc"&&d.t!="csid")return;
+if(d.t=="ym"){if(d.f=="m")ym[1]=+t.value;else ym[0]=+t.value||ym[0]}
+else if(d.t=="sid"){sumSid=t.value}
+else if(d.t=="csid"){calSid=t.value}
+else if(d.t=="gc"){calOn=t.checked;prefSave()}
+else if(d.t=="st"){S.students[d.i][d.f]=t.value;save()}
+else if(d.t=="sl"){const o=own()[d.i];o[d.f]=d.f=="d"?+t.value:(d.f=="s"||d.f=="e")?tm(t.value,o[d.f]):t.value;save()}
+else return;render()};
+// ===== 18) บอร์ดสื่อกลางครู-นักเรียน: ประกาศ (แอดมินเพิ่ม) + กล่องข้อความถึงคุณครู =====
+// ---- ประกาศ: เก็บใน S.ann (บันทึกพร้อมข้อมูลตารางเมื่อแอดมินแก้) แต่ละรายการ = {id,title,body,until,on,ts}
+// until = แสดงถึงวันที่ (ว่าง = ไม่หมดอายุ), on = เปิด/ปิดแสดง, ts = เวลาที่แก้ล่าสุด (แก้แล้วป๊อปอัปจะเด้งใหม่)
+const nl=t=>esc(t).replace(/\n/g,"<br>");
+const annOn=a=>a.on!==false&&(!a.until||a.until>=T0());
+let annSig="";
+// annCheck: ตอนเข้าเว็บ ถ้ามีประกาศที่ยังไม่หมดอายุ (และผู้ใช้ไม่ได้กด "ไม่ต้องแสดงอีก") ให้เด้งป๊อปอัป
+function annCheck(){if(!loaded)return;const d=$("#dlg");if(d.open)return;let hid={};try{hid=JSON.parse(localStorage.getItem("ann_hide")||"{}")}catch(e){}
+const A=(S.ann||[]).filter(a=>annOn(a)&&hid[a.id]!=a.ts),sig=A.map(a=>a.id+a.ts).join();if(!A.length||sig==annSig)return;annSig=sig;
+dlg('<h3 class="annh">📢 ประกาศ</h3>'+A.map(a=>'<div class="annp"><b>'+esc(a.title||"")+'</b><p>'+nl(a.body||"")+'</p></div>').join("")+'<label class="ck"><input type="checkbox" id="annhide"> ไม่ต้องแสดงประกาศนี้อีก</label>',null);
+d.classList.add("pop");const prev=d.onclose;d.onclose=()=>{d.classList.remove("pop");const c=$("#annhide");if(c&&c.checked){A.forEach(a=>hid[a.id]=a.ts);try{localStorage.setItem("ann_hide",JSON.stringify(hid))}catch(e){}}prev&&prev()}}
+// annEdit: หน้าต่างเพิ่ม/แก้ไข/ลบประกาศ (แอดมิน)
+function annEdit(id){const a=id?S.ann.find(x=>x.id==id):null;
+dlg('<h3>'+(a?"แก้ไขประกาศ":"เพิ่มประกาศ")+'</h3><label>หัวข้อ <input name="ti" maxlength="80" value="'+esc(a?a.title:"")+'"></label><label>รายละเอียด <textarea name="bd" rows="5" maxlength="1000">'+esc(a?a.body:"")+'</textarea></label><label>แสดงถึงวันที่ (เว้นว่าง = ไม่หมดอายุ) <input type="date" name="un" value="'+(a&&a.until||"")+'"></label><label class="ck"><input type="checkbox" name="on"'+(!a||a.on!==false?" checked":"")+'> เปิดแสดงประกาศ (เด้งตอนเข้าเว็บ)</label>'+(a?DB("ลบประกาศนี้"):""),f=>{
+const ti=f.ti.value.trim(),bd=f.bd.value.trim();if(!ti&&!bd){toast("ยังไม่ได้ใส่ข้อความ");return}
+const o={id:a?a.id:uid(),title:ti,body:bd,until:f.un.value,on:f.on.checked,ts:Date.now()};
+if(a)S.ann[S.ann.findIndex(x=>x.id==a.id)]=o;else S.ann.unshift(o);annSig="";done()});
+const b=$("#dlg [data-del]");if(b)b.onclick=()=>{if(!confirm("ลบประกาศนี้?"))return;S.ann=S.ann.filter(x=>x.id!=id);$("#dlg").close();done()}}
+// ---- กล่องข้อความ: เก็บในชีท "ข้อความ" (คนละที่กับข้อมูลตาราง จึงส่งได้โดยไม่ต้องเป็นแอดมิน)
+// tok = โทเคนสุ่มประจำเครื่อง ใช้พิสูจน์ว่าเป็นเจ้าของข้อความ (เห็น/ลบได้เฉพาะของตัวเอง)
+let MSG=[],msgErr=false,sending=false,draft={n:"",t:""};
+try{draft.n=localStorage.getItem("msg_name")||""}catch(e){}
+function tok(){try{let t=localStorage.getItem("msg_tok");if(!t||t.length<16){t=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("msg_tok",t)}return t}catch(e){return window._tk||(window._tk=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2))}}
+function redraw(){const a=document.activeElement;if(a&&a.dataset&&a.dataset.draft)return;render()}   // อย่าวาดใหม่ตอนกำลังพิมพ์ (ไม่งั้นตัวอักษรหาย)
+function loadMsgs(manual){google.script.run.withSuccessHandler(v=>{MSG=Array.isArray(v)?v:[];msgErr=false;if(manual)toast("อัปเดตข้อความแล้ว");redraw()}).withFailureHandler(()=>{msgErr=true;redraw()}).getMsgs(tok(),PIN)}
+function sendMsg(){if(sending)return;const n=draft.n.trim(),t=draft.t.trim();if(!n){toast("กรุณาระบุชื่อ");return}if(!t){toast("กรุณาพิมพ์ข้อความ");return}
+sending=true;try{localStorage.setItem("msg_name",n)}catch(e){}render();
+google.script.run.withSuccessHandler(v=>{sending=false;if(v&&v.ok){draft.t="";toast("ส่งข้อความถึงคุณครูแล้ว ✓");loadMsgs()}else{toast(v&&v.err||"ส่งไม่สำเร็จ");render()}}).withFailureHandler(()=>{sending=false;toast("ส่งไม่สำเร็จ ลองใหม่อีกครั้ง");render()}).postMsg(tok(),n,t)}
+function delMsg(id){if(!confirm("ลบข้อความนี้?"))return;google.script.run.withSuccessHandler(ok=>{toast(ok?"ลบแล้ว":"ลบไม่สำเร็จ");loadMsgs()}).withFailureHandler(()=>toast("ลบไม่สำเร็จ")).delMsg(id,tok(),PIN)}
+function repMsg(id){const m=MSG.find(x=>x.id==id);if(!m)return;
+dlg('<h3>ตอบกลับ '+esc(m.name)+'</h3><p class="hint">'+nl(m.text)+'</p><label>คำตอบของคุณครู (ลบข้อความออก = ลบคำตอบ) <textarea name="rt" rows="4" maxlength="500">'+esc(m.reply||"")+'</textarea></label>',f=>{
+google.script.run.withSuccessHandler(()=>{toast("บันทึกคำตอบแล้ว");loadMsgs()}).withFailureHandler(()=>toast("บันทึกไม่สำเร็จ")).replyMsg(PIN,id,f.rt.value)},"ส่งคำตอบ")}
+const fmtTs=t=>t&&t.length>=16?fmtD(t.slice(0,10))+" "+t.slice(11,16):"";
+// board = หน้าแท็บ "บอร์ด": ประกาศด้านบน + กล่องข้อความด้านล่าง
+function board(){const A=(S.ann||[]).filter(a=>ADMIN||annOn(a));
+let h='<section class="bd"><div class="ctl"><b>📢 ประกาศ</b>'+(ADMIN?'<button class="p" data-act="annadd">+ เพิ่มประกาศ</button>':"")+'</div>';
+if(!A.length)h+='<p class="hint">ยังไม่มีประกาศ</p>';
+h+=A.map(a=>{const off=!annOn(a),t=new Date(a.ts||0);return '<article class="ann'+(off?" off":"")+'"><h4>'+esc(a.title||"(ไม่มีหัวข้อ)")+'</h4><p>'+nl(a.body||"")+'</p><small>'+(a.ts?"ประกาศเมื่อ "+fmtD(dk(t.getFullYear(),t.getMonth(),t.getDate())):"")+(a.until?" · แสดงถึง "+fmtD(a.until):"")+(off&&ADMIN?" · ไม่แสดง (ปิด/หมดอายุ)":"")+'</small>'+(ADMIN?'<button data-act="anned" data-id="'+a.id+'">✏️ แก้ไข</button>':"")+'</article>'}).join("");
+h+='<div class="ctl" style="margin-top:1.2rem"><b>💬 ฝากข้อความถึงคุณครู</b><button data-act="msgref" aria-label="รีเฟรชข้อความ">↻ อัปเดต</button></div>'+
+'<div class="mbox"><input data-draft="n" maxlength="40" placeholder="ชื่อของคุณ (เช่น น้องเคลาส์ / ผู้ปกครองน้องบี)" value="'+esc(draft.n)+'"><textarea data-draft="t" maxlength="500" rows="3" placeholder="พิมพ์ข้อความถึงคุณครู เช่น ขอลาเรียน ถามการบ้าน…">'+esc(draft.t)+'</textarea><button class="p" data-act="msgsend"'+(sending?" disabled":"")+'>'+(sending?"กำลังส่ง…":"✉️ ส่งข้อความ")+'</button></div>'+
+'<p class="hint">'+(ADMIN?"คุณครูเห็นข้อความของทุกคน และกด “ตอบกลับ” ได้":"ข้อความของคุณเห็นได้เฉพาะคุณครูและเครื่องนี้ · ลบได้ทุกเมื่อ")+'</p>';
+if(msgErr)h+='<p class="hint">โหลดข้อความไม่สำเร็จ (ถ้าเพิ่งอัปเดตระบบ ให้เจ้าของสคริปต์ Deploy เวอร์ชันใหม่)</p>';
+else if(!MSG.length)h+='<p class="hint">ยังไม่มีข้อความ</p>';
+h+=MSG.map(m=>'<article class="msg'+(ADMIN&&!m.reply?" new":"")+'"><div class="mh"><b>'+esc(m.name)+'</b><small>'+fmtTs(m.ts)+'</small></div><p>'+nl(m.text)+'</p>'+(m.reply?'<div class="rp"><b>👩‍🏫 คุณครูตอบ</b><p>'+nl(m.reply)+'</p><small>'+fmtTs(m.rts)+'</small></div>':"")+'<div class="ma">'+(ADMIN?'<button data-act="msgrep" data-id="'+m.id+'">'+(m.reply?"✏️ แก้คำตอบ":"↩︎ ตอบกลับ")+'</button>':"")+'<button class="dng" data-act="msgdel" data-id="'+m.id+'">🗑️ ลบ</button></div></article>').join("");
+return h+'</section>'}
+// เก็บสิ่งที่พิมพ์ไว้ในตัวแปร draft ทุกครั้งที่พิมพ์ (กันข้อความหายเมื่อหน้าวาดใหม่)
+app.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.draft;if(k)draft[k]=e.target.value});
+// ซ่อน/แสดงส่วนวันชดเชย-เวลาชดเชยในป๊อปอัปแก้ไข ตามตัวเลือกที่กด
+$("#dlg").addEventListener("change",e=>{const w=e.currentTarget.querySelector("[data-ed]");if(!w)return;const c=n=>{const x=w.querySelector("input[name="+n+"]:checked");return x?x.value:""};w.dataset.st=c("st")||w.dataset.st;w.dataset.mt=c("mt")||w.dataset.mt});
+// ===== เริ่มทำงาน: โหลดค่าตั้งต้น → วาดหน้า → ดึงข้อมูลจากชีต =====
+prefLoad();prefApply();render();load();loadCal();
+{const mq=matchMedia("(max-width:700px)"),f=()=>render();mq.addEventListener?mq.addEventListener("change",f):mq.addListener(f)}
+</script></body></html>
